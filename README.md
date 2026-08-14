@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# Audio-Deepfake-Detection-on-Mobile-Devices
-=======
 # Audio Deepfake Detection on Mobile Devices
 
 Code for an MSc project that takes five published audio deepfake detectors, converts
