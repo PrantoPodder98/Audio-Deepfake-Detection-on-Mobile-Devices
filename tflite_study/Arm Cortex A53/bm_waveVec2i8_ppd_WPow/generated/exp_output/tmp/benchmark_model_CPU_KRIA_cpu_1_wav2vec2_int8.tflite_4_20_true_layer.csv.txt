@@ -1,0 +1,5 @@
+STARTING!Loaded model /home/ubuntu/Workspace/data/otherModels/final_ppd/wav2vec2_int8.tfliteThe input model file size (MB): 323.681Initialized session in 131.354ms.Running benchmark for at least 20 iterations and at least 1 seconds but terminate if exceeding 150 seconds.count=20 first=23976666 curr=23732662 min=23263085 max=23976666 avg=2.35143e+07 std=222853
+===========================
+average time: 23514.3 ms  std: 222853
+===========================
+Inference timings in us: Init: 131354, First inference: 23976666, Warmup (avg): 2.35143e+07, Inference (avg): 2.35143e+07Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.Memory footprint delta from the start of the tool (MB): init=31.8125 overall=489.977

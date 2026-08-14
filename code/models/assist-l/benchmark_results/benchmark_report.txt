@@ -1,0 +1,102 @@
+================================================================================
+ AASIST-L PyTorch Benchmark Report
+================================================================================
+Date            : 2026-06-30
+Model           : AASIST-L (pre-trained, not retrained)
+Weights         : code/aasist/models/weights/AASIST-L.pth
+Config          : code/aasist/config/AASIST-L.conf
+Model params    : 85,306
+Framework       : PyTorch 2.6.0+cpu
+Compute         : CPU only (no GPU), ~1.4-1.7 utterances/sec
+Input length    : 64,600 samples (~4 s @ 16 kHz), fixed
+Score used      : model(x)[1][:, 1]  (bonafide logit)
+EER metric      : evaluation.compute_eer(bonafide_scores, spoof_scores)
+Benchmark script: code/aasist/benchmark_aasist_l.py
+
+--------------------------------------------------------------------------------
+ SAMPLING
+--------------------------------------------------------------------------------
+Balanced subset : 6,000 utterances per dataset
+                  (3,000 bonafide + 3,000 spoof per set)
+
+--------------------------------------------------------------------------------
+ DATASETS
+--------------------------------------------------------------------------------
+2019 (in-domain / verification):
+  Set           : ASVspoof2019 LA evaluation
+  Protocol      : ASVspoof2019.LA.cm.eval.trl.txt
+  Full size     : 71,237 utterances (7,355 bonafide / 63,882 spoof)
+  Audio         : all flac present locally
+  Note          : model was trained on the ASVspoof2019 LA database
+
+2024 (cross-database / generalization):
+  Set           : ASVspoof 5 development, track_1
+  Protocol      : ASVspoof5.dev.track_1.tsv
+  Full protocol : 140,950 utterances (31,334 bonafide / 109,616 spoof)
+  Audio local   : 47,400 flac available (flac_D_aa partition only)
+  Note          : benchmark sampled from the locally available subset
+
+================================================================================
+ RESULTS
+================================================================================
+
++--------------------------------------+----------+--------------------+------------+
+| Benchmark                            |  EER (%) | Accuracy@EER-thr   | Threshold  |
++--------------------------------------+----------+--------------------+------------+
+| ASVspoof2019 LA eval (in-domain)     |   1.133  |      98.883 %      |   1.8279   |
+| ASVspoof 5 (2024) dev (cross-DB)     |  38.567  |      61.450 %      |  -1.4029   |
++--------------------------------------+----------+--------------------+------------+
+
+--------------------------------------------------------------------------------
+ 2019 LA eval (in-domain) -- 6,000 utterances
+--------------------------------------------------------------------------------
+  EER               : 1.133 %    (threshold 1.8279)
+  Accuracy @EER-thr : 98.883 %
+  Confusion @EER-thr:
+     bonafide correct (TP): 2967     bonafide -> spoof (FN):   33
+     spoof    correct (TN): 2966     spoof    -> bonafide (FP): 34
+
+--------------------------------------------------------------------------------
+ ASVspoof 5 / 2024 dev (cross-database) -- 6,000 utterances
+--------------------------------------------------------------------------------
+  EER               : 38.567 %   (threshold -1.4029)
+  Accuracy @EER-thr : 61.450 %
+  Confusion @EER-thr:
+     bonafide correct (TP): 1844     bonafide -> spoof (FN): 1156
+     spoof    correct (TN): 1843     spoof    -> bonafide (FP): 1157
+
+--------------------------------------------------------------------------------
+ CROSS-DATABASE TRANSFER
+--------------------------------------------------------------------------------
+  Applying the 2019 decision threshold (1.8279) directly to the 2024 data:
+     ASVspoof 5 accuracy = 54.467 %   (barely above chance)
+
+================================================================================
+ INTERPRETATION
+================================================================================
+- 2019 verified: EER of 1.13 % confirms the model performs as expected on the
+  database it was trained on (consistent with AASIST-L's published ~1 % EER).
+
+- 2024 generalization gap: EER jumps from ~1 % to ~38.6 % and accuracy drops to
+  ~61 %. The model does NOT transfer to the newer ASVspoof 5 (2024) attacks and
+  codecs -- a near-collapse in discrimination. This is the expected and
+  well-documented cross-database generalization problem for anti-spoofing
+  models.
+
+================================================================================
+ CAVEATS
+================================================================================
+- 2024 subset: only the flac_D_aa partition is downloaded locally (47,400 of
+  140,950 dev files); this benchmark used a balanced 6,000-utterance sample from
+  that. A publication-exact 2024 number needs the full dev set.
+- Both numbers are on balanced 6,000-utterance subsets. The official 2019 EER
+  uses all 71,237 eval utterances; the full-set figure requires a longer run
+  (~14 h on this CPU-only machine).
+
+================================================================================
+ OUTPUT FILES
+================================================================================
+  Score file 2019 : code/aasist/benchmark_results/scores_2019.txt
+  Score file 2024 : code/aasist/benchmark_results/scores_2024.txt
+  Run log         : code/aasist/benchmark_results/run_3000.log
+================================================================================

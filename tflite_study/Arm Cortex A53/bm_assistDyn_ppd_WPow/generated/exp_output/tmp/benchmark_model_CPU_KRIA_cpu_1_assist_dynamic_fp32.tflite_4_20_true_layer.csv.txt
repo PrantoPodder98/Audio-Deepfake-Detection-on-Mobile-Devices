@@ -1,0 +1,5 @@
+STARTING!Loaded model /home/ubuntu/Workspace/data/otherModels/final_ppd/assist_dynamic_fp32.tfliteThe input model file size (MB): 1.55384Initialized session in 22.181ms.Running benchmark for at least 20 iterations and at least 1 seconds but terminate if exceeding 150 seconds.count=20 first=7609975 curr=6686510 min=6591145 max=7609975 avg=6.69264e+06 std=213933
+===========================
+average time: 6692.64 ms  std: 213933
+===========================
+Inference timings in us: Init: 22181, First inference: 7609975, Warmup (avg): 6.69264e+06, Inference (avg): 6.69264e+06Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.Memory footprint delta from the start of the tool (MB): init=7.01953 overall=857.539

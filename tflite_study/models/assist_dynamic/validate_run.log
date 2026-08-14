@@ -1,0 +1,23 @@
+Using 500 total items (250 per class)
+
+AASIST PyTorch (reference)
+  items: 500 (bonafide 250, spoof 250)
+  EER: 1.600%  thr: 1.8522
+  ACC@thr: 98.600%
+  TP 247, TN 246, FP 4, FN 3
+  50/500  (0.69 it/s, ETA 10.9 min)  100/500  (0.69 it/s, ETA 9.6 min)  150/500  (0.69 it/s, ETA 8.4 min)  200/500  (0.69 it/s, ETA 7.2 min)  250/500  (0.69 it/s, ETA 6.0 min)  300/500  (0.69 it/s, ETA 4.8 min)  350/500  (0.70 it/s, ETA 3.6 min)  400/500  (0.70 it/s, ETA 2.4 min)  450/500  (0.70 it/s, ETA 1.2 min)  500/500  (0.70 it/s, ETA 0.0 min)
+
+assist_dynamic FP32 (per-tensor static)
+  items: 500 (bonafide 250, spoof 250)
+  EER: 1.600%  thr: 0.9120
+  ACC@thr: 98.200%
+  TP 246, TN 245, FP 5, FN 4
+  Mean inference time per sample: 1430.0 ms
+  50/500  (0.87 it/s, ETA 8.6 min)  100/500  (0.87 it/s, ETA 7.7 min)  150/500  (0.86 it/s, ETA 6.8 min)  200/500  (0.86 it/s, ETA 5.8 min)  250/500  (0.86 it/s, ETA 4.9 min)  300/500  (0.86 it/s, ETA 3.9 min)  350/500  (0.86 it/s, ETA 2.9 min)  400/500  (0.86 it/s, ETA 1.9 min)  450/500  (0.85 it/s, ETA 1.0 min)  500/500  (0.85 it/s, ETA 0.0 min)
+
+assist_dynamic INT8 (per-tensor static)
+  items: 500 (bonafide 250, spoof 250)
+  EER: 3.200%  thr: 0.8753
+  ACC@thr: 96.600%
+  TP 242, TN 241, FP 9, FN 8
+  Mean inference time per sample: 1170.0 ms

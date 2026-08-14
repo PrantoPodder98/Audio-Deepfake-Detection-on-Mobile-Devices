@@ -1,0 +1,5 @@
+/code/models/wav2vec2/models/model_LA_100_14_1e-06_full_run
+/tflite_study/models/rawnet2_fp32.tflite
+/tflite_study/models/rawnet2_int8.tflite
+/tflite_study/models/wav2vec2_fp32.tflite
+/tflite_study/models/wav2vec2_int8.tflite

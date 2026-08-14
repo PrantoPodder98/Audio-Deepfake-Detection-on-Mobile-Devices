@@ -1,0 +1,5 @@
+STARTING!Loaded model /home/ubuntu/Workspace/data/otherModels/final_ppd/rawgat_fp32.tfliteThe input model file size (MB): 2.00234Initialized session in 11.843ms.Running benchmark for at least 20 iterations and at least 1 seconds but terminate if exceeding 150 seconds.count=20 first=11770162 curr=10953804 min=10938237 max=11770162 avg=1.10026e+07 std=176610
+===========================
+average time: 11002.6 ms  std: 176610
+===========================
+Inference timings in us: Init: 11843, First inference: 11770162, Warmup (avg): 1.10026e+07, Inference (avg): 1.10026e+07Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.Memory footprint delta from the start of the tool (MB): init=6.66406 overall=859.289

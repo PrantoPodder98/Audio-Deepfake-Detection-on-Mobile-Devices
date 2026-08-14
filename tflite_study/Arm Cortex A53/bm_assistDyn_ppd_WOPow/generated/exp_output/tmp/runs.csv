@@ -1,0 +1,8 @@
+assist_dynamic_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,11308
+assist_dynamic_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,6176.46
+assist_dynamic_int8.tflite,CPU_KRIA,1_0,cpu,1,,,9808.69
+assist_dynamic_int8.tflite,CPU_KRIA,1_0,cpu,1,,,6329.37
+assist_l_dynamic_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,9766.29
+assist_l_dynamic_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,5462.76
+assist_l_dynamic_int8.tflite,CPU_KRIA,1_0,cpu,1,,,8474.05
+assist_l_dynamic_int8.tflite,CPU_KRIA,1_0,cpu,1,,,5580.56

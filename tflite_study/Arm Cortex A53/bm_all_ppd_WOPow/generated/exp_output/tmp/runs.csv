@@ -1,0 +1,16 @@
+aasist_l_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,9632.31
+aasist_l_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,5431.37
+aasist_l_int8_v2.tflite,CPU_KRIA,1_0,cpu,1,,,8824.05
+aasist_l_int8_v2.tflite,CPU_KRIA,1_0,cpu,1,,,5944.67
+assist_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,10905.8
+assist_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,5760.1
+assist_int8.tflite,CPU_KRIA,1_0,cpu,1,,,10223.8
+assist_int8.tflite,CPU_KRIA,1_0,cpu,1,,,6755.34
+rawgat_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,19469.9
+rawgat_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,11002.6
+rawgat_int8.tflite,CPU_KRIA,1_0,cpu,1,,,16850.6
+rawgat_int8.tflite,CPU_KRIA,1_0,cpu,1,,,11338.9
+rawnet2_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,9145.4
+rawnet2_fp32.tflite,CPU_KRIA,1_0,cpu,1,,,3583.67
+rawnet2_int8.tflite,CPU_KRIA,1_0,cpu,1,,,7746.93
+rawnet2_int8.tflite,CPU_KRIA,1_0,cpu,1,,,3319.58

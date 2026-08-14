@@ -1,0 +1,63 @@
+-----------------------------------------------------------
+Process Flags and Apps Configurations
+-----------------------------------------------------------
+  Loaded SC: ../../config.json
+  Loaded AEC: configs/default_exp.json
+  Init: 0
+  Bin Gen: 0
+  Copy BitStreams: 0
+  Load BitStreams: 1
+  Collect Power: 0
+-----------------------------------------------------------
+Transferring Configurations and Experiments to Target Board
+-----------------------------------------------------------
+[CMD] rsync -q -r -avz -e 'ssh -p 2222' ./generated/KRIA/configs.sh ubuntu@rpphost.ddns.net:/home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/
+[CMD] rsync -q -r -avz -e 'ssh -p 2222' ./generated/KRIA/run_collect.sh ubuntu@rpphost.ddns.net:/home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/
+[CMD] ssh -o LogLevel=QUIET -t -p 2222 ubuntu@rpphost.ddns.net 'cd /home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/ && chmod +x ./*.sh'
+-----------------------------------------------------------
+Running Experiments
+-----------------------------------------------------------
+[CMD] ssh -o LogLevel=QUIET -t -p 2222 ubuntu@rpphost.ddns.net 'cd /home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/ && ./run_collect.sh 0'
+[STDOUT] ========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_dynamic_fp32.tflite_1_20_true_layer.csv 1/8
+========================================================================
+Loading bitstream CPU_KRIA_1_0.bit
+Clearing cache
+Clearing cache
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_dynamic_fp32.tflite_4_20_true_layer.csv 2/8
+========================================================================
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_dynamic_int8.tflite_1_20_true_layer.csv 3/8
+========================================================================
+Clearing cache
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_dynamic_int8.tflite_4_20_true_layer.csv 4/8
+========================================================================
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_l_dynamic_fp32.tflite_1_20_true_layer.csv 5/8
+========================================================================
+Clearing cache
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_l_dynamic_fp32.tflite_4_20_true_layer.csv 6/8
+========================================================================
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_l_dynamic_int8.tflite_1_20_true_layer.csv 7/8
+========================================================================
+Clearing cache
+Running benchmark model
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_assist_l_dynamic_int8.tflite_4_20_true_layer.csv 8/8
+========================================================================
+Running benchmark model
+
+-----------------------------------------------------------
+Transferring Results to Host
+-----------------------------------------------------------
+[CMD] rsync -q -av -e 'ssh -p '2222 ubuntu@rpphost.ddns.net:/home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/tmp ./generated/exp_output

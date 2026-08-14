@@ -1,0 +1,3 @@
+model,params,pth_kb,fp32_kb,int8_kb,int8_reduction_x,full_set_eer_pct,full_set_accuracy_pct,subset_pytorch_eer_pct,subset_fp32_eer_pct,subset_int8_eer_pct,subset_fp32_mean_ms,subset_int8_mean_ms
+AASIST-L,85306,416.4,575.9,335.9,1.71,1.133,98.883,3.0,3.0,10.0,1118.9870913146297,960.366689254879
+AASIST,297866,1251.5,1513.5,707.3,2.14,0.83,99.169,1.0,1.0,31.0,1240.6534557748819,1212.3396182002034

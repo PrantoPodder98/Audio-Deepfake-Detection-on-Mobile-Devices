@@ -1,0 +1,42 @@
+Using 500 total items (250 per class)
+
+AASIST PyTorch
+  items: 500 (bonafide 250, spoof 250)
+  EER: 1.600%  thr: 1.8522
+  ACC@thr: 98.600%
+  TP 247, TN 246, FP 4, FN 3
+
+AASIST-L PyTorch
+  items: 500 (bonafide 250, spoof 250)
+  EER: 2.000%  thr: 1.7816
+  ACC@thr: 97.800%
+  TP 245, TN 244, FP 6, FN 5
+
+AASIST TFLite FP32
+  items: 500 (bonafide 250, spoof 250)
+  EER: 1.600%  thr: 0.9120
+  ACC@thr: 98.200%
+  TP 246, TN 245, FP 5, FN 4
+  Mean inference time per sample: 1275.0 ms
+
+AASIST TFLite INT8
+  items: 500 (bonafide 250, spoof 250)
+  EER: 28.400%  thr: 0.6733
+  ACC@thr: 72.600%
+  TP 184, TN 179, FP 71, FN 66
+  Mean inference time per sample: 1249.6 ms
+
+AASIST-L TFLite FP32
+  items: 500 (bonafide 250, spoof 250)
+  EER: 2.000%  thr: 1.3556
+  ACC@thr: 97.800%
+  TP 245, TN 244, FP 6, FN 5
+  Mean inference time per sample: 1176.3 ms
+
+AASIST-L TFLite INT8
+  items: 500 (bonafide 250, spoof 250)
+  EER: 7.600%  thr: -0.4004
+  ACC@thr: 92.200%
+  TP 231, TN 230, FP 20, FN 19
+  Mean inference time per sample: 1038.3 ms
+Saved summary to /home/student-e110/Desktop/student/MSc-Thesis/code/models/assist/results/validation_2019_la.csv

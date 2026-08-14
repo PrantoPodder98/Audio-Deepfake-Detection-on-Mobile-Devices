@@ -1,0 +1,263 @@
+W0811 21:08:48.939000 83257 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Converting AASIST (full) to TFLite INT8 with is_dynamic=True (experiment)
+Model params: 297866
+
+  [Step A] FP32 export via litert_torch (for reference/comparison) ...
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:01) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:05) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:03)
+(00:05) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:05)
+(00:05) [START] LiteRT-Torch Convert > Run FX Passes
+(00:05) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:08) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:03)
+(00:08) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:03)
+(00:08) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:08) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:13) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:04)
+(00:13) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:13) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:13) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+WARNING:jax._src.xla_bridge:An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+(00:19) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:06)
+(00:19) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:10)
+(00:19) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:19) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:19) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(00:20) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:20) [ DONE] LiteRT-Torch Convert (+00:20)
+(00:00) [START] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/assist_dynamic
+/assist_dynamic_fp32.tflite
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1786478949.518442   83257 flatbuffer_export.cc:4346] Estimated count of arithmetic ops: 19.355 G  ops, equivalently 9.678 G  MACs
+(00:00) [ DONE] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/assist_dynamic
+/assist_dynamic_fp32.tflite (+00:00)
+  FP32 TFLite saved: /home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/assist_dynamic/assist_dynamic_fp32.tflite  (1517.4 KB)
+
+  [Step B] PT2E prepare + calibrate + convert (INT8, symmetric, default config) ...
+  Running 20 calibration samples through the prepared model ...
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:01) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:05) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:03)
+(00:05) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:05)
+(00:05) [START] LiteRT-Torch Convert > Run FX Passes
+(00:05) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:10) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:04)
+(00:10) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:05)
+(00:10) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:10) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:16) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:05)
+(00:16) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:16) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:00)
+(00:16) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(00:22) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:05)
+(00:22) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:11)
+(00:22) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:22) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:22) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+I0000 00:00:1786479025.892949   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.892976   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.892982   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.892987   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.892991   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.892996   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893000   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893005   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893009   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893013   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893018   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893022   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893027   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893039   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893043   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893047   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893051   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893054   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893058   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893062   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893065   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893069   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893073   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893077   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893080   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893084   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893088   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893091   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893095   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893101   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893105   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893108   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893112   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893116   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:161:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893121   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893125   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893128   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893132   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893135   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893139   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893143   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893146   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893150   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893154   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893157   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893161   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893171   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893175   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893179   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893182   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893186   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893189   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:161:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893195   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:161:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893200   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893203   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893207   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893210   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893214   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893218   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893221   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893225   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893229   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893234   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893238   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893242   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893245   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893249   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893252   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893256   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893260   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893263   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:161:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786479025.893287   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_118"))) as consumer - intentional?
+
+I0000 00:00:1786479025.893299   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_136"))) as consumer - intentional?
+
+I0000 00:00:1786479025.893312   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_164"))) as consumer - intentional?
+
+I0000 00:00:1786479025.893322   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_171"))) as consumer - intentional?
+
+I0000 00:00:1786479025.893336   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_217"))) as consumer - intentional?
+
+I0000 00:00:1786479025.893345   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_224"))) as consumer - intentional?
+
+I0000 00:00:1786479025.926103   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786479025.926225   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786479025.926265   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786479025.926347   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786479025.926361   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786479025.926435   83257 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/aasist/models/AASIST.py:298:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+(00:22) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:00)
+(00:22) [ DONE] LiteRT-Torch Convert (+00:22)
+(00:00) [START] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/assist_dynamic
+/assist_dynamic_int8.tflite
+I0000 00:00:1786479026.030148   83257 flatbuffer_export.cc:4346] Estimated count of arithmetic ops: 19.355 G  ops, equivalently 9.678 G  MACs
+(00:00) [ DONE] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/assist_dynamic
+/assist_dynamic_int8.tflite (+00:00)
+  INT8 (dynamic) TFLite saved: /home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/assist_dynamic/assist_dynamic_int8.tflite  (651.6 KB)
+
+Model size summary:
+  PyTorch AASIST weights      : 1251.5 KB
+  TFLite FP32                 : 1517.4 KB
+  TFLite INT8 (dynamic)       : 651.6 KB
+  INT8 size reduction         : 2.33x

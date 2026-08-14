@@ -1,0 +1,7 @@
+Using 500 total items (250 per class)
+
+AASIST PyTorch
+  items: 500 (bonafide 250, spoof 250)
+  EER: 1.600%  thr: 1.8522
+  ACC@thr: 98.600%
+  TP 247, TN 246, FP 4, FN 3

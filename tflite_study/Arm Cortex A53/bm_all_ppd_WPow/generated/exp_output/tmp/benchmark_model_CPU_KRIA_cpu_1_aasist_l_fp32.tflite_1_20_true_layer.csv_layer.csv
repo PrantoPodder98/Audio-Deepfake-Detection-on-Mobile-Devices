@@ -1,0 +1,678 @@
+Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+node type, first, avg_ms, %, cdf%, mem KB, times called, name
+AllocateTensors, 5.485, 5.485, 100%, 100%, 316, 1, AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+node type, first, avg_ms, %, cdf%, mem KB, times called, name
+AllocateTensors, 5.485, 5.485, 100%, 100%, 316, 1, AllocateTensors/0
+
+Number of nodes executed: 1
+============================== Summary by node type ==============================
+node type, count, avg_ms, avg %, cdf %, mem KB, times called
+AllocateTensors, 1, 5.485, 100%, 100%, 316, 1
+
+Timings (microseconds): count=1 curr=5485
+Memory (bytes): count=0
+1 nodes observed
+
+
+Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+node type, first, avg_ms, %, cdf%, mem KB, times called, name
+RESHAPE, 0.729, 0.17165, 0.00174931%, 0.00174931%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.CONV_conv_time;4]:0
+DEPTHWISE_CONV_2D, 2272.57, 2250.55, 22.9357%, 22.9375%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.CONV_conv_time;5]:1
+RESHAPE, 0.005, 0.0061, 6.21661e-05%, 22.9375%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.CONV_conv_time;6]:2
+TRANSPOSE, 47.014, 28.8714, 0.294234%, 23.2318%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.CONV_conv_time;7]:3
+RESHAPE, 0.006, 0.0055, 5.60514e-05%, 23.2318%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;3]:4
+ABS, 284.939, 284.818, 2.90263%, 26.1344%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;4]:5
+MAX_POOL_2D, 355.292, 355.189, 3.61979%, 29.7542%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;5]:6
+SUB, 1.658, 1.7006, 0.0173311%, 29.7716%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.batchnorm.BatchNorm2d_first_bn;5]:7
+MUL, 1.743, 1.78435, 0.0181846%, 29.7898%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.batchnorm.BatchNorm2d_first_bn;6]:8
+MUL, 1.803, 1.78755, 0.0182172%, 29.808%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.batchnorm.BatchNorm2d_first_bn;7]:9
+ADD, 1.766, 1.77265, 0.0180654%, 29.826%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.batchnorm.BatchNorm2d_first_bn;8]:10
+RESHAPE, 0.004, 0.00485, 4.94271e-05%, 29.8261%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.batchnorm.BatchNorm2d_first_bn;9]:11
+MUL, 1.825, 1.75935, 0.0179298%, 29.844%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.activation.SELU_selu;]:12
+EXP, 19.618, 19.6137, 0.199886%, 30.0439%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.activation.SELU_selu;1]:13
+SUB, 1.651, 1.67815, 0.0171023%, 30.061%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.activation.SELU_selu;2]:14
+MUL, 1.861, 1.7826, 0.0181668%, 30.0792%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.activation.SELU_selu;3]:15
+GREATER_EQUAL, 14.269, 14.2145, 0.144863%, 30.224%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.activation.SELU_selu;4]:16
+SELECT, 5.198, 2.987, 0.030441%, 30.2545%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.activation.SELU_selu;5]:17
+RESHAPE, 0.006, 0.0043, 4.3822e-05%, 30.2545%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;1]:18
+PAD, 3.575, 1.2511, 0.0127502%, 30.2673%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:19
+DEPTHWISE_CONV_2D, 231.049, 202.321, 2.06189%, 32.3292%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:20
+TRANSPOSE, 158.984, 110.477, 1.12589%, 33.455%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;]:21
+MUL, 58.159, 58.1925, 0.593049%, 34.0481%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;]:22
+EXP, 721.478, 657.149, 6.69711%, 40.7452%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:23
+SUB, 56.604, 56.5061, 0.575862%, 41.3211%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;2]:24
+MUL, 59.28, 59.0953, 0.60225%, 41.9233%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;3]:25
+GREATER_EQUAL, 492.968, 475.566, 4.84657%, 46.7699%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:26
+SELECT, 137.418, 137.328, 1.39953%, 48.1694%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;5]:27
+TRANSPOSE, 229.848, 229.879, 2.34274%, 50.5122%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:28
+PAD, 109.148, 38.3009, 0.390331%, 50.9025%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;3]:29
+CONV_2D, 2518.85, 1825.23, 18.6012%, 69.5037%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:30
+DEPTHWISE_CONV_2D, 111.811, 111.623, 1.13757%, 70.6412%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv_downsample;2]:31
+ADD, 80.268, 80.0626, 0.815931%, 71.4572%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0;]:32
+MAX_POOL_2D, 100.594, 100.568, 1.0249%, 72.4821%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;]:33
+PAD, 11.417, 11.5398, 0.117604%, 72.5997%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;]:34
+CONV_2D, 749.432, 625.219, 6.37171%, 78.9714%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:35
+TRANSPOSE, 36.156, 36.1506, 0.368417%, 79.3398%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;]:36
+MUL, 19.366, 19.3875, 0.197581%, 79.5374%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;]:37
+EXP, 217.912, 217.896, 2.22061%, 81.758%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:38
+SUB, 18.642, 18.7488, 0.191072%, 81.9491%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;2]:39
+MUL, 19.567, 19.6715, 0.200476%, 82.1495%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;3]:40
+GREATER_EQUAL, 158.064, 158.085, 1.61107%, 83.7606%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:41
+SELECT, 48.425, 48.5229, 0.494505%, 84.2551%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;5]:42
+TRANSPOSE, 87.948, 88.1589, 0.898442%, 85.1536%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:43
+PAD, 11.661, 11.6291, 0.118515%, 85.2721%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;3]:44
+CONV_2D, 592.19, 592.357, 6.0368%, 91.3089%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:45
+ADD, 26.145, 26.2016, 0.267024%, 91.5759%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;]:46
+MAX_POOL_2D, 33.561, 33.3128, 0.339497%, 91.9154%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;]:47
+PAD, 3.879, 3.90565, 0.0398031%, 91.9552%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;]:48
+CONV_2D, 173.399, 173.522, 1.76839%, 93.7236%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:49
+TRANSPOSE, 6.282, 6.24575, 0.0636515%, 93.7872%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;]:50
+MUL, 4.896, 4.8654, 0.0495841%, 93.8368%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;]:51
+EXP, 54.589, 54.6278, 0.556721%, 94.3935%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:52
+SUB, 4.704, 4.69075, 0.0478042%, 94.4414%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;2]:53
+MUL, 4.907, 4.93435, 0.0502868%, 94.4916%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;3]:54
+GREATER_EQUAL, 39.543, 39.5803, 0.40337%, 94.895%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:55
+SELECT, 12.322, 12.2931, 0.125281%, 95.0203%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;5]:56
+TRANSPOSE, 18.629, 18.6575, 0.190142%, 95.2104%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:57
+PAD, 3.102, 3.079, 0.0313786%, 95.2418%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;3]:58
+CONV_2D, 141.14, 141.144, 1.43843%, 96.6802%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:59
+CONV_2D, 85.158, 85.0366, 0.866621%, 97.5469%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv_downsample;2]:60
+ADD, 6.487, 6.50795, 0.0663236%, 97.6132%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0;]:61
+MAX_POOL_2D, 9.179, 9.1424, 0.0931717%, 97.7064%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_2/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;]:62
+PAD, 1.108, 1.09615, 0.011171%, 97.7175%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;]:63
+CONV_2D, 48.096, 48.1872, 0.491083%, 98.2086%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:64
+TRANSPOSE, 2.087, 2.12235, 0.0216292%, 98.2302%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;]:65
+MUL, 1.643, 1.62275, 0.0165377%, 98.2468%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;]:66
+EXP, 18.222, 18.2075, 0.185556%, 98.4323%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:67
+SUB, 1.571, 1.5557, 0.0158544%, 98.4482%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;2]:68
+MUL, 1.625, 1.638, 0.0166931%, 98.4649%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;3]:69
+GREATER_EQUAL, 13.211, 13.2294, 0.134823%, 98.5997%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:70
+SELECT, 4.474, 4.457, 0.045422%, 98.6451%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;5]:71
+TRANSPOSE, 6.094, 6.1049, 0.062216%, 98.7073%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:72
+PAD, 1.13, 1.1204, 0.0114182%, 98.7188%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;3]:73
+CONV_2D, 46.174, 46.4093, 0.472965%, 99.1917%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:74
+ADD, 2.286, 2.2626, 0.0230585%, 99.2148%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;]:75
+MAX_POOL_2D, 2.974, 3.0194, 0.0307712%, 99.2456%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_3/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;]:76
+PAD, 0.274, 0.27755, 0.00282856%, 99.2484%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;]:77
+CONV_2D, 15.853, 15.8884, 0.161921%, 99.4103%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:78
+TRANSPOSE, 0.737, 0.69185, 0.00705076%, 99.4173%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;]:79
+MUL, 0.534, 0.54225, 0.00552616%, 99.4229%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;]:80
+EXP, 6.086, 6.0612, 0.0617707%, 99.4846%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:81
+SUB, 0.513, 0.52085, 0.00530807%, 99.49%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;2]:82
+MUL, 0.528, 0.5358, 0.00546042%, 99.4954%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;3]:83
+GREATER_EQUAL, 4.476, 4.4389, 0.0452376%, 99.5407%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:84
+SELECT, 1.585, 1.5862, 0.0161652%, 99.5568%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;5]:85
+TRANSPOSE, 1.671, 1.67495, 0.0170697%, 99.5739%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:86
+PAD, 0.245, 0.21, 0.00214014%, 99.576%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;3]:87
+CONV_2D, 15.328, 15.1603, 0.154501%, 99.7305%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:88
+ADD, 0.722, 0.7567, 0.00771165%, 99.7382%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;]:89
+MAX_POOL_2D, 1.019, 0.98775, 0.0100663%, 99.7483%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_4/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;]:90
+PAD, 0.056, 0.0576, 0.000587011%, 99.7489%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;]:91
+CONV_2D, 5.288, 5.31195, 0.0541349%, 99.803%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:92
+TRANSPOSE, 0.244, 0.25575, 0.00260639%, 99.8056%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;]:93
+MUL, 0.177, 0.18075, 0.00184205%, 99.8075%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;]:94
+EXP, 1.995, 1.9869, 0.0202488%, 99.8277%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:95
+SUB, 0.173, 0.1716, 0.0017488%, 99.8295%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;2]:96
+MUL, 0.172, 0.17325, 0.00176562%, 99.8312%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;3]:97
+GREATER_EQUAL, 1.469, 1.48015, 0.0150844%, 99.8463%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:98
+SELECT, 0.476, 0.49465, 0.00504106%, 99.8514%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;5]:99
+TRANSPOSE, 0.292, 0.2554, 0.00260282%, 99.854%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:100
+PAD, 0.051, 0.0527, 0.000537074%, 99.8545%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;3]:101
+CONV_2D, 4.983, 4.9749, 0.0507%, 99.9052%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:102
+ADD, 0.24, 0.2447, 0.00249378%, 99.9077%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;]:103
+MAX_POOL_2D, 0.32, 0.3116, 0.00317557%, 99.9109%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;]:104
+ABS, 0.992, 1.0035, 0.0102268%, 99.9211%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;6]:105
+TRANSPOSE, 0.061, 0.0628, 0.000640005%, 99.9217%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;7]:106
+REDUCE_MAX, 0.385, 0.1043, 0.00106294%, 99.9228%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;8]:107
+ADD, 0.013, 0.0073, 7.43955e-05%, 99.9229%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;9]:108
+TRANSPOSE, 0.005, 0.00405, 4.12742e-05%, 99.9229%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;10]:109
+MUL, 0.005, 0.0049, 4.99367e-05%, 99.923%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;]:110
+RESHAPE, 0.002, 0.0014, 1.42676e-05%, 99.923%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;1]:111
+BROADCAST_TO, 0.029, 0.0235, 0.000239492%, 99.9232%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;]:112
+RESHAPE, 0.002, 0.0016, 1.63059e-05%, 99.9232%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_att_proj;4]:113
+FULLY_CONNECTED, 0.206, 0.1977, 0.00201479%, 99.9253%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_att_proj;5]:114
+TANH, 0.206, 0.2069, 0.00210855%, 99.9274%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_att_proj;]:115
+RESHAPE, 0.001, 0.0015, 1.52867e-05%, 99.9274%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_att_proj;1]:116
+FULLY_CONNECTED, 0.079, 0.08125, 0.000828032%, 99.9282%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;]:117
+REDUCE_MAX, 0.009, 0.0079, 8.05102e-05%, 99.9283%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;2]:118
+MAXIMUM, 0.007, 0.0071, 7.23573e-05%, 99.9284%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;3]:119
+RESHAPE, 0.001, 0.00165, 1.68154e-05%, 99.9284%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;4]:120
+SUB, 0.01, 0.0096, 9.78352e-05%, 99.9285%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;5]:121
+EXP, 0.023, 0.0229, 0.000233378%, 99.9287%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;6]:122
+SUM, 0.047, 0.0096, 9.78352e-05%, 99.9288%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;7]:123
+DIV, 0.039, 0.03765, 0.000383697%, 99.9292%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;8]:124
+RESHAPE, 0.001, 0.00125, 1.2739e-05%, 99.9292%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;9]:125
+RESHAPE, 0.001, 0.0011, 1.12103e-05%, 99.9292%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;10]:126
+FULLY_CONNECTED, 0.015, 0.01485, 0.000151339%, 99.9294%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;11]:127
+FULLY_CONNECTED, 0.014, 0.0144, 0.000146753%, 99.9295%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_proj_with_att;1]:128
+FULLY_CONNECTED, 0.014, 0.015, 0.000152867%, 99.9297%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_proj_without_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model;1]:129
+ADD, 0.004, 0.00515, 5.24845e-05%, 99.9297%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.linear.Linear_proj_with_att;]:130
+MUL, 0.007, 0.00775, 7.89815e-05%, 99.9298%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;]:131
+ADD, 0.006, 0.0058, 5.91087e-05%, 99.9299%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;1]:132
+MUL, 0.005, 0.00505, 5.14654e-05%, 99.9299%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;]:133
+EXP, 0.023, 0.02285, 0.000232868%, 99.9301%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;1]:134
+SUB, 0.005, 0.0046, 4.68793e-05%, 99.9302%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;2]:135
+MUL, 0.005, 0.00465, 4.73889e-05%, 99.9302%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;3]:136
+GREATER_EQUAL, 0.022, 0.0217, 0.000221148%, 99.9305%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;4]:137
+SELECT, 0.009, 0.00825, 8.40771e-05%, 99.9305%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;5]:138
+FULLY_CONNECTED, 0.008, 0.0092, 9.37587e-05%, 99.9306%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S/torch.nn.modules.linear.Linear_proj;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S/torch.nn.modules.activation.SELU_act;]:139
+LOGISTIC, 0.003, 0.0039, 3.97455e-05%, 99.9307%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S/torch.nn.modules.linear.Linear_proj;]:140
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9307%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;5]:141
+TOPK_V2, 0.01, 0.01025, 0.000104459%, 99.9308%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;6	 __main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;7]:142
+RESHAPE, 0.001, 0.0014, 1.42676e-05%, 99.9308%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;8]:143
+CAST, 0.003, 0.00285, 2.90448e-05%, 99.9308%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;9]:144
+MUL, 0.005, 0.0049, 4.99367e-05%, 99.9309%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S/torch.nn.modules.linear.Linear_proj;]:145
+LESS, 0.01, 0.01015, 0.00010344%, 99.931%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;10]:146
+ADD, 0.005, 0.00465, 4.73889e-05%, 99.931%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;1]:147
+SELECT_V2, 0.007, 0.0069, 7.0319e-05%, 99.9311%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;2]:148
+SELECT_V2, 0.006, 0.00545, 5.55418e-05%, 99.9312%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;11]:149
+CAST, 0.003, 0.003, 3.05735e-05%, 99.9312%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;12]:150
+CAST, 0.001, 0.0016, 1.63059e-05%, 99.9312%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;13]:151
+RESHAPE, 0.001, 0.00135, 1.37581e-05%, 99.9312%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;14]:152
+RESHAPE, 0.001, 0.0011, 1.12103e-05%, 99.9312%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;15]:153
+CONCATENATION, 0.032, 0.0318, 0.000324079%, 99.9316%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;16]:154
+GATHER_ND, 0.02, 0.0205, 0.000208919%, 99.9318%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_S;17]:155
+TRANSPOSE, 0.048, 0.05095, 0.00051924%, 99.9323%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_5/AASIST.Residual_block_0/torch.nn.modules.pooling.MaxPool2d_mp;1]:156
+ABS, 1.03, 1.00255, 0.0102172%, 99.9425%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;11]:157
+REDUCE_MAX, 0.068, 0.0675, 0.000687903%, 99.9432%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;12]:158
+TRANSPOSE, 0.006, 0.0051, 5.19749e-05%, 99.9432%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;13]:159
+MUL, 0.007, 0.00495, 5.04463e-05%, 99.9433%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;]:160
+RESHAPE, 0.001, 0.00135, 1.37581e-05%, 99.9433%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;1]:161
+BROADCAST_TO, 0.03, 0.0293, 0.000298601%, 99.9436%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;]:162
+RESHAPE, 0.001, 0.00215, 2.1911e-05%, 99.9436%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_att_proj;4]:163
+FULLY_CONNECTED, 0.297, 0.2966, 0.0030227%, 99.9466%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_att_proj;5]:164
+TANH, 0.323, 0.32665, 0.00332894%, 99.95%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_att_proj;]:165
+RESHAPE, 0.001, 0.0016, 1.63059e-05%, 99.95%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_att_proj;1]:166
+FULLY_CONNECTED, 0.123, 0.12345, 0.0012581%, 99.9512%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;]:167
+REDUCE_MAX, 0.013, 0.00925, 9.42683e-05%, 99.9513%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;4]:168
+MAXIMUM, 0.006, 0.0061, 6.21661e-05%, 99.9514%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;5]:169
+RESHAPE, 0.002, 0.0015, 1.52867e-05%, 99.9514%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;6]:170
+SUB, 0.01, 0.00895, 9.12109e-05%, 99.9515%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;7]:171
+EXP, 0.035, 0.0344, 0.000350576%, 99.9519%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;8]:172
+SUM, 0.008, 0.00855, 8.71344e-05%, 99.952%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;9]:173
+DIV, 0.057, 0.0567, 0.000577839%, 99.9525%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;10]:174
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9525%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;11]:175
+RESHAPE, 0.001, 0.00105, 1.07007e-05%, 99.9526%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;12]:176
+FULLY_CONNECTED, 0.02, 0.0205, 0.000208919%, 99.9528%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;13]:177
+FULLY_CONNECTED, 0.017, 0.01585, 0.00016153%, 99.9529%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_proj_with_att;1]:178
+FULLY_CONNECTED, 0.017, 0.01645, 0.000167645%, 99.9531%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_proj_without_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model;1]:179
+ADD, 0.006, 0.00625, 6.36948e-05%, 99.9531%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.linear.Linear_proj_with_att;]:180
+MUL, 0.007, 0.00715, 7.28668e-05%, 99.9532%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;]:181
+ADD, 0.006, 0.00625, 6.36948e-05%, 99.9533%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T;1]:182
+MUL, 0.005, 0.00545, 5.55418e-05%, 99.9533%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;]:183
+EXP, 0.029, 0.02815, 0.000286881%, 99.9536%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;1]:184
+SUB, 0.005, 0.0052, 5.2994e-05%, 99.9537%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;2]:185
+MUL, 0.005, 0.00505, 5.14654e-05%, 99.9537%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;3]:186
+GREATER_EQUAL, 0.025, 0.02465, 0.000251212%, 99.954%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;4]:187
+SELECT, 0.009, 0.009, 9.17205e-05%, 99.9541%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;5]:188
+FULLY_CONNECTED, 0.01, 0.0099, 0.000100893%, 99.9542%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T/torch.nn.modules.linear.Linear_proj;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_T/torch.nn.modules.activation.SELU_act;]:189
+LOGISTIC, 0.004, 0.00375, 3.82169e-05%, 99.9542%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T/torch.nn.modules.linear.Linear_proj;]:190
+RESHAPE, 0.001, 0.00145, 1.47772e-05%, 99.9542%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;5]:191
+TOPK_V2, 0.01, 0.0102, 0.00010395%, 99.9543%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;6	 __main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;7]:192
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9543%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;8]:193
+CAST, 0.002, 0.00215, 2.1911e-05%, 99.9544%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;9]:194
+MUL, 0.006, 0.0055, 5.60514e-05%, 99.9544%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T/torch.nn.modules.linear.Linear_proj;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T/torch.nn.modules.activation.Sigmoid_sigmoid;]:195
+LESS, 0.013, 0.0134, 0.000136562%, 99.9546%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;10]:196
+ADD, 0.004, 0.00465, 4.73889e-05%, 99.9546%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;1]:197
+SELECT_V2, 0.007, 0.00735, 7.4905e-05%, 99.9547%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;2]:198
+SELECT_V2, 0.005, 0.006, 6.1147e-05%, 99.9548%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;11]:199
+CAST, 0.003, 0.0028, 2.85353e-05%, 99.9548%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;12]:200
+CAST, 0.003, 0.00205, 2.08919e-05%, 99.9548%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;13]:201
+RESHAPE, 0.001, 0.00105, 1.07007e-05%, 99.9548%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;14]:202
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9548%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;15]:203
+CONCATENATION, 0.044, 0.04415, 0.00044994%, 99.9553%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;16]:204
+GATHER_ND, 0.029, 0.0306, 0.00031185%, 99.9556%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_T;17]:205
+FULLY_CONNECTED, 0.015, 0.0141, 0.000143695%, 99.9557%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_type1;2]:206
+FULLY_CONNECTED, 0.013, 0.0145, 0.000147772%, 99.9559%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_type2;2]:207
+CONCATENATION, 0.004, 0.0051, 5.19749e-05%, 99.9559%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;3]:208
+MUL, 0.004, 0.004, 4.07647e-05%, 99.956%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;]:209
+RESHAPE, 0.002, 0.0013, 1.32485e-05%, 99.956%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;1]:210
+BROADCAST_TO, 0.02, 0.02055, 0.000209428%, 99.9562%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;]:211
+RESHAPE, 0.002, 0.0015, 1.52867e-05%, 99.9562%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_proj;2]:212
+FULLY_CONNECTED, 0.231, 0.2294, 0.00233785%, 99.9586%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_proj;3]:213
+TANH, 0.271, 0.27465, 0.002799%, 99.9613%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_proj;]:214
+RESHAPE, 0.002, 0.00175, 1.78345e-05%, 99.9614%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_proj;1]:215
+SLICE, 0.023, 0.02485, 0.00025325%, 99.9616%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;4]:216
+SLICE, 0.015, 0.0148, 0.000150829%, 99.9618%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;5]:217
+FULLY_CONNECTED, 0.042, 0.04145, 0.000422424%, 99.9622%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;6]:218
+PAD, 0.009, 0.00755, 7.69433e-05%, 99.9623%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;7]:219
+SELECT_V2, 0.01, 0.0098, 9.98734e-05%, 99.9624%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;8]:220
+PAD, 0.004, 0.0037, 3.77073e-05%, 99.9624%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;9]:221
+SELECT_V2, 0.009, 0.00825, 8.40771e-05%, 99.9625%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;10]:222
+SLICE, 0.016, 0.0146, 0.000148791%, 99.9626%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;11]:223
+SLICE, 0.008, 0.0077, 7.8472e-05%, 99.9627%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;12]:224
+FULLY_CONNECTED, 0.023, 0.0212, 0.000216053%, 99.9629%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;13]:225
+SLICE, 0.008, 0.008, 8.15293e-05%, 99.963%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;14]:226
+PAD, 0.004, 0.0032, 3.26117e-05%, 99.963%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;15]:227
+SELECT, 0.004, 0.0044, 4.48411e-05%, 99.9631%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;16]:228
+PAD, 0.003, 0.0032, 3.26117e-05%, 99.9631%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;17]:229
+SELECT, 0.006, 0.00595, 6.06374e-05%, 99.9632%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;18]:230
+SLICE, 0.01, 0.00995, 0.000101402%, 99.9633%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;19]:231
+FULLY_CONNECTED, 0.027, 0.02725, 0.000277709%, 99.9636%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;20]:232
+SLICE, 0.011, 0.01105, 0.000112612%, 99.9637%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;21]:233
+PAD, 0.003, 0.00295, 3.00639e-05%, 99.9637%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;22]:234
+SELECT, 0.004, 0.00475, 4.8408e-05%, 99.9638%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;23]:235
+PAD, 0.003, 0.00305, 3.1083e-05%, 99.9638%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;24]:236
+SELECT, 0.005, 0.00465, 4.73889e-05%, 99.9638%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;25]:237
+SLICE, 0.01, 0.0103, 0.000104969%, 99.9639%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;26]:238
+FULLY_CONNECTED, 0.026, 0.02625, 0.000267518%, 99.9642%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;27]:239
+SLICE, 0.007, 0.0076, 7.74528e-05%, 99.9643%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;28]:240
+PAD, 0.003, 0.00285, 2.90448e-05%, 99.9643%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;29]:241
+SELECT, 0.004, 0.0037, 3.77073e-05%, 99.9643%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;30]:242
+PAD, 0.003, 0.00285, 2.90448e-05%, 99.9644%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;31]:243
+SELECT, 0.005, 0.0046, 4.68793e-05%, 99.9644%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;32]:244
+MUL, 0.006, 0.00595, 6.06374e-05%, 99.9645%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;33]:245
+REDUCE_MAX, 0.009, 0.00845, 8.61153e-05%, 99.9646%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;34]:246
+MAXIMUM, 0.005, 0.00495, 5.04463e-05%, 99.9646%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;]:247
+RESHAPE, 0.001, 0.0014, 1.42676e-05%, 99.9646%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;35]:248
+SUB, 0.007, 0.0068, 6.92999e-05%, 99.9647%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;36]:249
+EXP, 0.022, 0.0216, 0.000220129%, 99.9649%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;37]:250
+SUM, 0.007, 0.0068, 6.92999e-05%, 99.965%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;38]:251
+DIV, 0.036, 0.0364, 0.000370958%, 99.9654%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;39]:252
+MUL, 0.005, 0.0051, 5.19749e-05%, 99.9654%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;40]:253
+FULLY_CONNECTED, 0.019, 0.01855, 0.000189046%, 99.9656%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_projM;2]:254
+TANH, 0.014, 0.0137, 0.000139619%, 99.9657%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_projM;]:255
+RESHAPE, 0.001, 0.00175, 1.78345e-05%, 99.9658%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_att_projM;1]:256
+FULLY_CONNECTED, 0.008, 0.00855, 8.71344e-05%, 99.9659%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;]:257
+REDUCE_MAX, 0.004, 0.0035, 3.56691e-05%, 99.9659%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;41]:258
+SUB, 0.002, 0.00195, 1.98728e-05%, 99.9659%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;42]:259
+EXP, 0.002, 0.00225, 2.29301e-05%, 99.9659%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;43]:260
+SUM, 0.003, 0.0032, 3.26117e-05%, 99.966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;44]:261
+DIV, 0.004, 0.00375, 3.82169e-05%, 99.966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;45]:262
+RESHAPE, 0.001, 0.00155, 1.57963e-05%, 99.966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;46]:263
+RESHAPE, 0.001, 0.00105, 1.07007e-05%, 99.966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;47]:264
+BATCH_MATMUL, 0.012, 0.0121, 0.000123313%, 99.9661%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;48]:265
+FULLY_CONNECTED, 0.005, 0.0064, 6.52234e-05%, 99.9662%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_attM;1]:266
+ADD, 0.004, 0.0037, 3.77073e-05%, 99.9663%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_attM;1]:267
+RESHAPE, 0.002, 0.0017, 1.7325e-05%, 99.9663%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_attM;2]:268
+RESHAPE, 0.001, 0.0022, 2.24206e-05%, 99.9663%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;49]:269
+BATCH_MATMUL, 0.012, 0.0125, 0.00012739%, 99.9664%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;50]:270
+FULLY_CONNECTED, 0.016, 0.01715, 0.000174778%, 99.9666%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_att;1]:271
+FULLY_CONNECTED, 0.015, 0.01565, 0.000159492%, 99.9668%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_att;]:272
+ADD, 0.003, 0.0038, 3.87264e-05%, 99.9668%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_att;]:273
+MUL, 0.004, 0.00445, 4.53507e-05%, 99.9668%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_att;]:274
+ADD, 0.005, 0.0054, 5.50323e-05%, 99.9669%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_att;1]:275
+RESHAPE, 0.001, 0.0012, 1.22294e-05%, 99.9669%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_att;2]:276
+MUL, 0.005, 0.00525, 5.35036e-05%, 99.967%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;]:277
+EXP, 0.03, 0.0297, 0.000302678%, 99.9673%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;1]:278
+SUB, 0.006, 0.00515, 5.24845e-05%, 99.9673%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;2]:279
+MUL, 0.005, 0.00505, 5.14654e-05%, 99.9674%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;3]:280
+GREATER_EQUAL, 0.025, 0.0248, 0.000252741%, 99.9676%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;4]:281
+SELECT, 0.008, 0.0077, 7.8472e-05%, 99.9677%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;5]:282
+SLICE, 0.005, 0.0039, 3.97455e-05%, 99.9677%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.dropout.Dropout_drop;]:283
+FULLY_CONNECTED, 0.008, 0.00775, 7.89815e-05%, 99.9678%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.linear.Linear_proj;2]:284
+LOGISTIC, 0.003, 0.00265, 2.70066e-05%, 99.9678%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.linear.Linear_proj;]:285
+RESHAPE, 0.002, 0.0014, 1.42676e-05%, 99.9679%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;4]:286
+TOPK_V2, 0.007, 0.00645, 6.5733e-05%, 99.9679%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;5	 __main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;6]:287
+RESHAPE, 0.002, 0.0016, 1.63059e-05%, 99.9679%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;7]:288
+CAST, 0.002, 0.00205, 2.08919e-05%, 99.968%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;8]:289
+MUL, 0.003, 0.0037, 3.77073e-05%, 99.968%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.linear.Linear_proj;]:290
+LESS, 0.009, 0.0091, 9.27396e-05%, 99.9681%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;9]:291
+ADD, 0.005, 0.0043, 4.3822e-05%, 99.9681%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;]:292
+SELECT_V2, 0.006, 0.00575, 5.85992e-05%, 99.9682%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;1]:293
+SELECT_V2, 0.005, 0.00475, 4.8408e-05%, 99.9682%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;10]:294
+CAST, 0.002, 0.0021, 2.14014e-05%, 99.9683%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;11]:295
+CAST, 0.002, 0.002, 2.03823e-05%, 99.9683%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;12]:296
+RESHAPE, 0.002, 0.0012, 1.22294e-05%, 99.9683%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;13]:297
+RESHAPE, 0.001, 0.001, 1.01912e-05%, 99.9683%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;14]:298
+CONCATENATION, 0.027, 0.02705, 0.000275671%, 99.9686%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;15]:299
+GATHER_ND, 0.018, 0.01825, 0.000185989%, 99.9688%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;16]:300
+SLICE, 0.003, 0.00335, 3.41404e-05%, 99.9688%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.dropout.Dropout_drop;]:301
+FULLY_CONNECTED, 0.007, 0.0077, 7.8472e-05%, 99.9689%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.linear.Linear_proj;2]:302
+LOGISTIC, 0.002, 0.0021, 2.14014e-05%, 99.9689%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.linear.Linear_proj;]:303
+RESHAPE, 0.001, 0.00125, 1.2739e-05%, 99.9689%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;3]:304
+TOPK_V2, 0.004, 0.0046, 4.68793e-05%, 99.969%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;4	 __main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;5]:305
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.969%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;6]:306
+CAST, 0.001, 0.00165, 1.68154e-05%, 99.969%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;7]:307
+MUL, 0.004, 0.0043, 4.3822e-05%, 99.969%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.linear.Linear_proj;]:308
+LESS, 0.011, 0.01055, 0.000107517%, 99.9691%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;8]:309
+ADD, 0.004, 0.0034, 3.465e-05%, 99.9692%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;]:310
+SELECT_V2, 0.005, 0.00485, 4.94271e-05%, 99.9692%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;1]:311
+SELECT_V2, 0.005, 0.0046, 4.68793e-05%, 99.9693%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;9]:312
+CAST, 0.002, 0.0017, 1.7325e-05%, 99.9693%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;10]:313
+CAST, 0.002, 0.0017, 1.7325e-05%, 99.9693%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;11]:314
+RESHAPE, 0.002, 0.0015, 1.52867e-05%, 99.9693%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;12]:315
+RESHAPE, 0.001, 0.00125, 1.2739e-05%, 99.9693%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;13]:316
+CONCATENATION, 0.035, 0.0371, 0.000378092%, 99.9697%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;14]:317
+GATHER_ND, 0.024, 0.0239, 0.000243569%, 99.97%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;15]:318
+FULLY_CONNECTED, 0.017, 0.01685, 0.000171721%, 99.9701%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_type1;2]:319
+FULLY_CONNECTED, 0.013, 0.01305, 0.000132995%, 99.9703%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_type2;2]:320
+CONCATENATION, 0.005, 0.00455, 4.63698e-05%, 99.9703%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;3]:321
+MUL, 0.004, 0.0038, 3.87264e-05%, 99.9703%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;]:322
+RESHAPE, 0.001, 0.00105, 1.07007e-05%, 99.9704%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;1]:323
+BROADCAST_TO, 0.016, 0.0158, 0.00016102%, 99.9705%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;]:324
+RESHAPE, 0.002, 0.00115, 1.17198e-05%, 99.9705%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_proj;2]:325
+FULLY_CONNECTED, 0.129, 0.1302, 0.00132689%, 99.9719%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_proj;3]:326
+TANH, 0.117, 0.1227, 0.00125046%, 99.9731%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_proj;]:327
+RESHAPE, 0.002, 0.00165, 1.68154e-05%, 99.9731%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_proj;1]:328
+SLICE, 0.012, 0.0114, 0.000116179%, 99.9732%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;4]:329
+SLICE, 0.007, 0.0073, 7.43955e-05%, 99.9733%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;5]:330
+FULLY_CONNECTED, 0.02, 0.0202, 0.000205861%, 99.9735%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;6]:331
+PAD, 0.004, 0.0051, 5.19749e-05%, 99.9736%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;7]:332
+SELECT_V2, 0.008, 0.00675, 6.87903e-05%, 99.9736%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;8]:333
+PAD, 0.003, 0.00295, 3.00639e-05%, 99.9737%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;9]:334
+SELECT_V2, 0.006, 0.00525, 5.35036e-05%, 99.9737%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;10]:335
+SLICE, 0.008, 0.00795, 8.10197e-05%, 99.9738%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;11]:336
+SLICE, 0.005, 0.00495, 5.04463e-05%, 99.9739%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;12]:337
+FULLY_CONNECTED, 0.011, 0.01105, 0.000112612%, 99.974%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;13]:338
+SLICE, 0.005, 0.0052, 5.2994e-05%, 99.974%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;14]:339
+PAD, 0.004, 0.00345, 3.51595e-05%, 99.9741%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;15]:340
+SELECT, 0.003, 0.00335, 3.41404e-05%, 99.9741%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;16]:341
+PAD, 0.002, 0.00275, 2.80257e-05%, 99.9741%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;17]:342
+SELECT, 0.003, 0.00355, 3.61786e-05%, 99.9742%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;18]:343
+SLICE, 0.006, 0.006, 6.1147e-05%, 99.9742%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;19]:344
+FULLY_CONNECTED, 0.014, 0.01405, 0.000143186%, 99.9744%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;20]:345
+SLICE, 0.006, 0.0059, 6.01279e-05%, 99.9744%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;21]:346
+PAD, 0.003, 0.00295, 3.00639e-05%, 99.9744%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;22]:347
+SELECT, 0.004, 0.0037, 3.77073e-05%, 99.9745%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;23]:348
+PAD, 0.002, 0.00235, 2.39492e-05%, 99.9745%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;24]:349
+SELECT, 0.003, 0.00305, 3.1083e-05%, 99.9745%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;25]:350
+SLICE, 0.006, 0.0055, 5.60514e-05%, 99.9746%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;26]:351
+FULLY_CONNECTED, 0.014, 0.01355, 0.00013809%, 99.9747%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;27]:352
+SLICE, 0.005, 0.0047, 4.78985e-05%, 99.9748%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;28]:353
+PAD, 0.003, 0.00265, 2.70066e-05%, 99.9748%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;29]:354
+SELECT, 0.003, 0.00355, 3.61786e-05%, 99.9748%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;30]:355
+PAD, 0.002, 0.0026, 2.6497e-05%, 99.9749%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;31]:356
+SELECT, 0.002, 0.00265, 2.70066e-05%, 99.9749%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;32]:357
+MUL, 0.004, 0.00445, 4.53507e-05%, 99.9749%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;33]:358
+REDUCE_MAX, 0.005, 0.00555, 5.6561e-05%, 99.975%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;34]:359
+MAXIMUM, 0.005, 0.00455, 4.63698e-05%, 99.9751%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;35]:360
+RESHAPE, 0.001, 0.0012, 1.22294e-05%, 99.9751%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;36]:361
+SUB, 0.004, 0.0043, 4.3822e-05%, 99.9751%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;37]:362
+EXP, 0.01, 0.00995, 0.000101402%, 99.9752%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;38]:363
+SUM, 0.005, 0.0049, 4.99367e-05%, 99.9753%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;39]:364
+DIV, 0.017, 0.01715, 0.000174778%, 99.9754%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;40]:365
+MUL, 0.005, 0.00415, 4.22933e-05%, 99.9755%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_attM;]:366
+FULLY_CONNECTED, 0.017, 0.0211, 0.000215034%, 99.9757%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_projM;2]:367
+TANH, 0.01, 0.00955, 9.73256e-05%, 99.9758%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_projM;]:368
+RESHAPE, 0.001, 0.0016, 1.63059e-05%, 99.9758%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_att_projM;1]:369
+FULLY_CONNECTED, 0.006, 0.00685, 6.98095e-05%, 99.9759%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;]:370
+REDUCE_MAX, 0.003, 0.0035, 3.56691e-05%, 99.9759%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;41]:371
+SUB, 0.002, 0.00185, 1.88537e-05%, 99.9759%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;42]:372
+EXP, 0.002, 0.00185, 1.88537e-05%, 99.976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;43]:373
+SUM, 0.003, 0.00305, 3.1083e-05%, 99.976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;44]:374
+DIV, 0.003, 0.00305, 3.1083e-05%, 99.976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;45]:375
+RESHAPE, 0.001, 0.0014, 1.42676e-05%, 99.976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;46]:376
+RESHAPE, 0.001, 0.00105, 1.07007e-05%, 99.976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;47]:377
+BATCH_MATMUL, 0.009, 0.0092, 9.37587e-05%, 99.9761%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;48]:378
+FULLY_CONNECTED, 0.008, 0.0075, 7.64337e-05%, 99.9762%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_attM;2]:379
+FULLY_CONNECTED, 0.007, 0.0071, 7.23573e-05%, 99.9763%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.linear.Linear_proj_without_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_attM;]:380
+ADD, 0.003, 0.0027, 2.75161e-05%, 99.9763%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_attM;]:381
+RESHAPE, 0.002, 0.00155, 1.57963e-05%, 99.9763%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;49]:382
+BATCH_MATMUL, 0.009, 0.00965, 9.83447e-05%, 99.9764%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;50]:383
+FULLY_CONNECTED, 0.017, 0.01715, 0.000174778%, 99.9766%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_att;1]:384
+FULLY_CONNECTED, 0.014, 0.0159, 0.000162039%, 99.9768%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_att;]:385
+ADD, 0.003, 0.0029, 2.95544e-05%, 99.9768%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_att;]:386
+MUL, 0.005, 0.0043, 4.3822e-05%, 99.9768%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_att;]:387
+ADD, 0.004, 0.00425, 4.33124e-05%, 99.9769%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_att;1]:388
+RESHAPE, 0.001, 0.00115, 1.17198e-05%, 99.9769%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_att;2]:389
+MUL, 0.004, 0.0043, 4.3822e-05%, 99.9769%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;]:390
+EXP, 0.02, 0.0195, 0.000198728%, 99.9771%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;1]:391
+SUB, 0.004, 0.00405, 4.12742e-05%, 99.9772%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;2]:392
+MUL, 0.003, 0.0039, 3.97455e-05%, 99.9772%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;3]:393
+GREATER_EQUAL, 0.016, 0.01635, 0.000166626%, 99.9774%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;4]:394
+SELECT, 0.006, 0.006, 6.1147e-05%, 99.9774%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;5]:395
+SLICE, 0.004, 0.00375, 3.82169e-05%, 99.9775%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;14]:396
+ADD, 0.002, 0.0024, 2.44588e-05%, 99.9775%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;15]:397
+SLICE, 0.003, 0.003, 3.05735e-05%, 99.9775%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;16]:398
+ADD, 0.002, 0.0024, 2.44588e-05%, 99.9776%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;17]:399
+ADD, 0.002, 0.0025, 2.54779e-05%, 99.9776%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.linear.Linear_proj_without_attM;]:400
+FULLY_CONNECTED, 0.013, 0.0134, 0.000136562%, 99.9777%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_type1;2]:401
+FULLY_CONNECTED, 0.013, 0.01285, 0.000130956%, 99.9779%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_type2;2]:402
+CONCATENATION, 0.004, 0.00435, 4.43316e-05%, 99.9779%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;2]:403
+MUL, 0.003, 0.0032, 3.26117e-05%, 99.9779%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;]:404
+RESHAPE, 0.001, 0.0014, 1.42676e-05%, 99.9779%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;1]:405
+BROADCAST_TO, 0.019, 0.0192, 0.00019567%, 99.9781%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;]:406
+RESHAPE, 0.002, 0.0028, 2.85353e-05%, 99.9782%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_proj;2]:407
+FULLY_CONNECTED, 0.272, 0.24085, 0.00245454%, 99.9806%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_proj;3]:408
+TANH, 0.271, 0.27155, 0.00276741%, 99.9834%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_proj;]:409
+RESHAPE, 0.002, 0.00145, 1.47772e-05%, 99.9834%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_proj;1]:410
+SLICE, 0.022, 0.0222, 0.000226244%, 99.9836%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;3]:411
+SLICE, 0.015, 0.01475, 0.00015032%, 99.9838%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;4]:412
+FULLY_CONNECTED, 0.041, 0.0404, 0.000411723%, 99.9842%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;5]:413
+PAD, 0.005, 0.0052, 5.2994e-05%, 99.9842%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;6]:414
+SELECT_V2, 0.008, 0.00815, 8.3058e-05%, 99.9843%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;1]:415
+PAD, 0.003, 0.0035, 3.56691e-05%, 99.9844%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;7]:416
+SELECT_V2, 0.008, 0.00805, 8.20389e-05%, 99.9844%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;2]:417
+SLICE, 0.014, 0.01435, 0.000146243%, 99.9846%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;8]:418
+SLICE, 0.007, 0.0074, 7.54146e-05%, 99.9847%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;9]:419
+FULLY_CONNECTED, 0.02, 0.02045, 0.000208409%, 99.9849%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;10]:420
+SLICE, 0.008, 0.00775, 7.89815e-05%, 99.9849%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;11]:421
+PAD, 0.003, 0.00335, 3.41404e-05%, 99.985%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;12]:422
+SELECT, 0.004, 0.0042, 4.28029e-05%, 99.985%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;13]:423
+PAD, 0.003, 0.0033, 3.36308e-05%, 99.9851%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;14]:424
+SELECT, 0.005, 0.00505, 5.14654e-05%, 99.9851%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;15]:425
+SLICE, 0.009, 0.0094, 9.57969e-05%, 99.9852%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;16]:426
+FULLY_CONNECTED, 0.027, 0.027, 0.000275161%, 99.9855%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;17]:427
+SLICE, 0.012, 0.01115, 0.000113631%, 99.9856%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;18]:428
+PAD, 0.003, 0.0028, 2.85353e-05%, 99.9856%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;19]:429
+SELECT, 0.004, 0.0047, 4.78985e-05%, 99.9857%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;20]:430
+PAD, 0.003, 0.00285, 2.90448e-05%, 99.9857%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;21]:431
+SELECT, 0.005, 0.00485, 4.94271e-05%, 99.9857%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;22]:432
+SLICE, 0.01, 0.01005, 0.000102421%, 99.9859%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;23]:433
+FULLY_CONNECTED, 0.026, 0.0264, 0.000269047%, 99.9861%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;24]:434
+SLICE, 0.007, 0.00785, 8.00006e-05%, 99.9862%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;25]:435
+PAD, 0.002, 0.00285, 2.90448e-05%, 99.9862%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;26]:436
+SELECT, 0.003, 0.00355, 3.61786e-05%, 99.9863%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;27]:437
+PAD, 0.003, 0.00315, 3.21022e-05%, 99.9863%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;28]:438
+SELECT, 0.005, 0.00475, 4.8408e-05%, 99.9864%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;29]:439
+MUL, 0.005, 0.00525, 5.35036e-05%, 99.9864%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;3]:440
+REDUCE_MAX, 0.007, 0.00695, 7.08286e-05%, 99.9865%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;30]:441
+MAXIMUM, 0.004, 0.00425, 4.33124e-05%, 99.9865%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphAttentionLayer_GAT_layer_S;]:442
+RESHAPE, 0.001, 0.0016, 1.63059e-05%, 99.9865%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;31]:443
+SUB, 0.006, 0.00585, 5.96183e-05%, 99.9866%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;32]:444
+EXP, 0.022, 0.0217, 0.000221148%, 99.9868%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;33]:445
+SUM, 0.007, 0.00615, 6.26757e-05%, 99.9869%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;34]:446
+DIV, 0.036, 0.03785, 0.000385736%, 99.9873%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;35]:447
+MUL, 0.006, 0.00525, 5.35036e-05%, 99.9873%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;36]:448
+FULLY_CONNECTED, 0.02, 0.01925, 0.00019618%, 99.9875%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_projM;2]:449
+TANH, 0.013, 0.01515, 0.000154396%, 99.9877%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_projM;]:450
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9877%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_att_projM;1]:451
+FULLY_CONNECTED, 0.009, 0.00855, 8.71344e-05%, 99.9878%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11;]:452
+REDUCE_MAX, 0.004, 0.0033, 3.36308e-05%, 99.9878%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;37]:453
+SUB, 0.003, 0.00215, 2.1911e-05%, 99.9878%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;38]:454
+EXP, 0.002, 0.0019, 1.93632e-05%, 99.9878%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;39]:455
+SUM, 0.004, 0.00315, 3.21022e-05%, 99.9879%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;40]:456
+DIV, 0.004, 0.0037, 3.77073e-05%, 99.9879%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;41]:457
+RESHAPE, 0.001, 0.00115, 1.17198e-05%, 99.9879%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;42]:458
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9879%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;43]:459
+BATCH_MATMUL, 0.008, 0.009, 9.17205e-05%, 99.988%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;44]:460
+FULLY_CONNECTED, 0.006, 0.0061, 6.21661e-05%, 99.9881%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_attM;1]:461
+ADD, 0.004, 0.00325, 3.31213e-05%, 99.9881%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_attM;1]:462
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9881%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_attM;2]:463
+RESHAPE, 0.001, 0.00125, 1.2739e-05%, 99.9882%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;45]:464
+BATCH_MATMUL, 0.012, 0.01165, 0.000118727%, 99.9883%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;46]:465
+FULLY_CONNECTED, 0.018, 0.0171, 0.000174269%, 99.9884%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_att;1]:466
+FULLY_CONNECTED, 0.017, 0.01605, 0.000163568%, 99.9886%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_att;]:467
+ADD, 0.003, 0.0034, 3.465e-05%, 99.9886%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_att;]:468
+MUL, 0.004, 0.0045, 4.58602e-05%, 99.9887%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_att;]:469
+ADD, 0.005, 0.00495, 5.04463e-05%, 99.9887%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_att;1]:470
+RESHAPE, 0.001, 0.00105, 1.07007e-05%, 99.9887%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_att;2]:471
+MUL, 0.005, 0.005, 5.09558e-05%, 99.9888%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.activation.SELU_act;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;]:472
+EXP, 0.029, 0.0292, 0.000297582%, 99.9891%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.activation.SELU_act;]:473
+SUB, 0.005, 0.00485, 4.94271e-05%, 99.9892%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.activation.SELU_act;1]:474
+MUL, 0.005, 0.00515, 5.24845e-05%, 99.9892%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.activation.SELU_act;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST11/torch.nn.modules.activation.SELU_act;1]:475
+GREATER_EQUAL, 0.024, 0.0239, 0.000243569%, 99.9894%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.activation.SELU_act;2]:476
+SELECT, 0.008, 0.00795, 8.10197e-05%, 99.9895%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.activation.SELU_act;3]:477
+SLICE, 0.004, 0.00425, 4.33124e-05%, 99.9896%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2/torch.nn.modules.dropout.Dropout_drop;]:478
+FULLY_CONNECTED, 0.008, 0.0082, 8.35675e-05%, 99.9896%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2/torch.nn.modules.linear.Linear_proj;2]:479
+LOGISTIC, 0.003, 0.00305, 3.1083e-05%, 99.9897%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2/torch.nn.modules.linear.Linear_proj;]:480
+RESHAPE, 0.002, 0.0015, 1.52867e-05%, 99.9897%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;]:481
+TOPK_V2, 0.007, 0.0071, 7.23573e-05%, 99.9898%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;1	 __main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;2]:482
+RESHAPE, 0.002, 0.0012, 1.22294e-05%, 99.9898%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;3]:483
+CAST, 0.002, 0.00215, 2.1911e-05%, 99.9898%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;4]:484
+MUL, 0.003, 0.00355, 3.61786e-05%, 99.9898%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2/torch.nn.modules.linear.Linear_proj;]:485
+LESS, 0.009, 0.00935, 9.52874e-05%, 99.9899%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;5]:486
+ADD, 0.003, 0.00425, 4.33124e-05%, 99.99%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;]:487
+SELECT_V2, 0.006, 0.0062, 6.31852e-05%, 99.99%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS1;]:488
+CAST, 0.003, 0.00245, 2.49683e-05%, 99.9901%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;6]:489
+RESHAPE, 0.001, 0.00115, 1.17198e-05%, 99.9901%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;7]:490
+CONCATENATION, 0.027, 0.0275, 0.000280257%, 99.9903%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;8]:491
+GATHER_ND, 0.019, 0.0184, 0.000187517%, 99.9905%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hS2;9]:492
+SLICE, 0.003, 0.00345, 3.51595e-05%, 99.9906%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2/torch.nn.modules.dropout.Dropout_drop;]:493
+FULLY_CONNECTED, 0.009, 0.0089, 9.07013e-05%, 99.9907%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2/torch.nn.modules.linear.Linear_proj;2]:494
+LOGISTIC, 0.001, 0.0019, 1.93632e-05%, 99.9907%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2/torch.nn.modules.linear.Linear_proj;]:495
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9907%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;]:496
+TOPK_V2, 0.004, 0.00435, 4.43316e-05%, 99.9907%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;1	 __main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;2]:497
+RESHAPE, 0.001, 0.00115, 1.17198e-05%, 99.9908%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;3]:498
+CAST, 0.002, 0.00125, 1.2739e-05%, 99.9908%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;4]:499
+MUL, 0.004, 0.00415, 4.22933e-05%, 99.9908%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1/torch.nn.modules.activation.Sigmoid_sigmoid;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2/torch.nn.modules.linear.Linear_proj;]:500
+LESS, 0.01, 0.01105, 0.000112612%, 99.9909%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;5]:501
+ADD, 0.004, 0.00335, 3.41404e-05%, 99.991%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;]:502
+SELECT_V2, 0.005, 0.00475, 4.8408e-05%, 99.991%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT1;]:503
+CAST, 0.002, 0.00205, 2.08919e-05%, 99.991%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;6]:504
+RESHAPE, 0.001, 0.0014, 1.42676e-05%, 99.9911%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;7]:505
+CONCATENATION, 0.036, 0.0358, 0.000364844%, 99.9914%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;8]:506
+GATHER_ND, 0.024, 0.02365, 0.000241021%, 99.9917%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.GraphPool_pool_hT2;9]:507
+FULLY_CONNECTED, 0.015, 0.0157, 0.000160001%, 99.9918%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_type1;2]:508
+FULLY_CONNECTED, 0.014, 0.01195, 0.000121784%, 99.9919%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_type2;2]:509
+CONCATENATION, 0.005, 0.00445, 4.53507e-05%, 99.992%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;2]:510
+MUL, 0.003, 0.00345, 3.51595e-05%, 99.992%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;]:511
+RESHAPE, 0.001, 0.00115, 1.17198e-05%, 99.992%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;1]:512
+BROADCAST_TO, 0.016, 0.0156, 0.000158982%, 99.9922%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;]:513
+RESHAPE, 0.001, 0.00135, 1.37581e-05%, 99.9922%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_proj;2]:514
+FULLY_CONNECTED, 0.127, 0.12855, 0.00131007%, 99.9935%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_proj;3]:515
+TANH, 0.118, 0.1165, 0.00118727%, 99.9947%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_proj;]:516
+RESHAPE, 0.002, 0.0013, 1.32485e-05%, 99.9947%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_proj;1]:517
+SLICE, 0.011, 0.01315, 0.000134014%, 99.9948%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;3]:518
+SLICE, 0.007, 0.00725, 7.38859e-05%, 99.9949%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;4]:519
+FULLY_CONNECTED, 0.02, 0.01985, 0.000202295%, 99.9951%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;5]:520
+PAD, 0.005, 0.00475, 4.8408e-05%, 99.9952%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;6]:521
+SELECT_V2, 0.006, 0.0077, 7.8472e-05%, 99.9952%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;1]:522
+PAD, 0.003, 0.00305, 3.1083e-05%, 99.9953%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;7]:523
+SELECT_V2, 0.005, 0.00535, 5.45227e-05%, 99.9953%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;2]:524
+SLICE, 0.007, 0.00745, 7.59242e-05%, 99.9954%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;8]:525
+SLICE, 0.005, 0.0047, 4.78985e-05%, 99.9955%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;9]:526
+FULLY_CONNECTED, 0.011, 0.01105, 0.000112612%, 99.9956%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;10]:527
+SLICE, 0.004, 0.00485, 4.94271e-05%, 99.9956%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;11]:528
+PAD, 0.003, 0.00335, 3.41404e-05%, 99.9957%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;12]:529
+SELECT, 0.003, 0.00305, 3.1083e-05%, 99.9957%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;13]:530
+PAD, 0.003, 0.00265, 2.70066e-05%, 99.9957%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;14]:531
+SELECT, 0.004, 0.0039, 3.97455e-05%, 99.9958%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;15]:532
+SLICE, 0.006, 0.00575, 5.85992e-05%, 99.9958%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;16]:533
+FULLY_CONNECTED, 0.014, 0.014, 0.000142676%, 99.9959%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;17]:534
+SLICE, 0.006, 0.00595, 6.06374e-05%, 99.996%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;18]:535
+PAD, 0.003, 0.00305, 3.1083e-05%, 99.996%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;19]:536
+SELECT, 0.004, 0.0037, 3.77073e-05%, 99.9961%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;20]:537
+PAD, 0.002, 0.00235, 2.39492e-05%, 99.9961%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;21]:538
+SELECT, 0.003, 0.00295, 3.00639e-05%, 99.9961%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;22]:539
+SLICE, 0.005, 0.00535, 5.45227e-05%, 99.9962%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;23]:540
+FULLY_CONNECTED, 0.013, 0.01345, 0.000137071%, 99.9963%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;24]:541
+SLICE, 0.005, 0.00485, 4.94271e-05%, 99.9964%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;25]:542
+PAD, 0.003, 0.00275, 2.80257e-05%, 99.9964%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;26]:543
+SELECT, 0.003, 0.00335, 3.41404e-05%, 99.9964%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;27]:544
+PAD, 0.002, 0.0037, 3.77073e-05%, 99.9965%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;28]:545
+SELECT, 0.003, 0.0028, 2.85353e-05%, 99.9965%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;29]:546
+MUL, 0.005, 0.0041, 4.17838e-05%, 99.9965%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;3]:547
+REDUCE_MAX, 0.006, 0.0054, 5.50323e-05%, 99.9966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;30]:548
+MAXIMUM, 0.004, 0.00355, 3.61786e-05%, 99.9966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;4]:549
+RESHAPE, 0.002, 0.00145, 1.47772e-05%, 99.9966%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;31]:550
+SUB, 0.005, 0.0043, 4.3822e-05%, 99.9967%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;32]:551
+EXP, 0.01, 0.01, 0.000101912%, 99.9968%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;33]:552
+SUM, 0.006, 0.0057, 5.80896e-05%, 99.9969%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;34]:553
+DIV, 0.017, 0.01625, 0.000165606%, 99.997%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;35]:554
+MUL, 0.004, 0.004, 4.07647e-05%, 99.9971%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_attM;]:555
+FULLY_CONNECTED, 0.017, 0.0185, 0.000188537%, 99.9973%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_projM;2]:556
+TANH, 0.009, 0.0094, 9.57969e-05%, 99.9973%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_projM;]:557
+RESHAPE, 0.002, 0.00125, 1.2739e-05%, 99.9974%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_att_projM;1]:558
+FULLY_CONNECTED, 0.007, 0.00665, 6.77712e-05%, 99.9974%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12;]:559
+REDUCE_MAX, 0.003, 0.00335, 3.41404e-05%, 99.9975%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;36]:560
+SUB, 0.002, 0.00205, 2.08919e-05%, 99.9975%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;37]:561
+EXP, 0.002, 0.00145, 1.47772e-05%, 99.9975%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;38]:562
+SUM, 0.003, 0.00305, 3.1083e-05%, 99.9975%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;39]:563
+DIV, 0.004, 0.00325, 3.31213e-05%, 99.9976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;40]:564
+RESHAPE, 0.001, 0.00125, 1.2739e-05%, 99.9976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;41]:565
+RESHAPE, 0.001, 0.0013, 1.32485e-05%, 99.9976%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;42]:566
+BATCH_MATMUL, 0.009, 0.00835, 8.50962e-05%, 99.9977%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;43]:567
+FULLY_CONNECTED, 0.006, 0.00645, 6.5733e-05%, 99.9977%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_attM;2]:568
+FULLY_CONNECTED, 0.006, 0.0062, 6.31852e-05%, 99.9978%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST21/torch.nn.modules.linear.Linear_proj_without_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_attM;]:569
+ADD, 0.003, 0.0024, 2.44588e-05%, 99.9978%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_attM;]:570
+RESHAPE, 0.001, 0.0012, 1.22294e-05%, 99.9978%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;44]:571
+BATCH_MATMUL, 0.009, 0.01015, 0.00010344%, 99.9979%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;45]:572
+FULLY_CONNECTED, 0.016, 0.0169, 0.000172231%, 99.9981%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_att;1]:573
+FULLY_CONNECTED, 0.016, 0.01565, 0.000159492%, 99.9983%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_att;]:574
+ADD, 0.003, 0.003, 3.05735e-05%, 99.9983%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_att;]:575
+MUL, 0.004, 0.0046, 4.68793e-05%, 99.9983%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_att;]:576
+ADD, 0.004, 0.0042, 4.28029e-05%, 99.9984%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_att;1]:577
+RESHAPE, 0.001, 0.00095, 9.6816e-06%, 99.9984%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.batchnorm.BatchNorm1d_bn;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_att;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_att;2]:578
+MUL, 0.003, 0.0039, 3.97455e-05%, 99.9984%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.activation.SELU_act;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;]:579
+EXP, 0.02, 0.0198, 0.000201785%, 99.9986%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.activation.SELU_act;]:580
+SUB, 0.004, 0.00385, 3.9236e-05%, 99.9987%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.activation.SELU_act;1]:581
+MUL, 0.004, 0.00395, 4.02551e-05%, 99.9987%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.activation.SELU_act;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST12/torch.nn.modules.activation.SELU_act;1]:582
+GREATER_EQUAL, 0.017, 0.0181, 0.00018446%, 99.9989%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.activation.SELU_act;2]:583
+SELECT, 0.006, 0.0061, 6.21661e-05%, 99.999%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.activation.SELU_act;3]:584
+SLICE, 0.004, 0.00345, 3.51595e-05%, 99.999%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;18]:585
+ADD, 0.002, 0.0025, 2.54779e-05%, 99.999%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;19]:586
+SLICE, 0.002, 0.0029, 2.95544e-05%, 99.9991%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;20]:587
+ADD, 0.003, 0.00235, 2.39492e-05%, 99.9991%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;21]:588
+ADD, 0.002, 0.0022, 2.24206e-05%, 99.9991%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_with_attM;;__main__.AASISTWrapper/AASIST.Model_model/AASIST.HtrgGraphAttentionLayer_HtrgGAT_layer_ST22/torch.nn.modules.linear.Linear_proj_without_attM;]:589
+MAXIMUM, 0.006, 0.00585, 5.96183e-05%, 99.9992%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;22]:590
+MAXIMUM, 0.004, 0.00395, 4.02551e-05%, 99.9992%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;23]:591
+MAXIMUM, 0.002, 0.00245, 2.49683e-05%, 99.9992%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;24]:592
+ABS, 0.022, 0.0216, 0.000220129%, 99.9995%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;25]:593
+REDUCE_MAX, 0.005, 0.00485, 4.94271e-05%, 99.9995%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;26]:594
+SUM, 0.005, 0.00395, 4.02551e-05%, 99.9995%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;27]:595
+MUL, 0.003, 0.003, 3.05735e-05%, 99.9996%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;28]:596
+ABS, 0.014, 0.01305, 0.000132995%, 99.9997%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;29]:597
+REDUCE_MAX, 0.003, 0.00295, 3.00639e-05%, 99.9997%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;30]:598
+SUM, 0.003, 0.00295, 3.00639e-05%, 99.9998%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;31]:599
+MUL, 0.003, 0.0029, 2.95544e-05%, 99.9998%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;32]:600
+RESHAPE, 0.001, 0.001, 1.01912e-05%, 99.9998%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;33]:601
+CONCATENATION, 0.004, 0.00435, 4.43316e-05%, 99.9998%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;34]:602
+FULLY_CONNECTED, 0.015, 0.01485, 0.000151339%, 100%, 0, 1, [serving_default_output_0_output]:603
+
+============================== Top by Computation Time ==============================
+node type, first, avg_ms, %, cdf%, mem KB, times called, name
+DEPTHWISE_CONV_2D, 2272.57, 2250.55, 22.9357%, 22.9357%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/AASIST.CONV_conv_time;5]:1
+CONV_2D, 2518.85, 1825.23, 18.6012%, 41.5369%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:30
+EXP, 721.478, 657.149, 6.69711%, 48.234%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:23
+CONV_2D, 749.432, 625.219, 6.37171%, 54.6057%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.batchnorm.BatchNorm2d_bn2;;__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv1;2]:35
+CONV_2D, 592.19, 592.357, 6.0368%, 60.6425%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;4]:45
+GREATER_EQUAL, 492.968, 475.566, 4.84657%, 65.4891%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;4]:26
+MAX_POOL_2D, 355.292, 355.189, 3.61979%, 69.1089%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;5]:6
+ABS, 284.939, 284.818, 2.90263%, 72.0115%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model;4]:5
+TRANSPOSE, 229.848, 229.879, 2.34274%, 74.3542%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_0/AASIST.Residual_block_0/torch.nn.modules.conv.Conv2d_conv2;2]:28
+EXP, 217.912, 217.896, 2.22061%, 76.5748%, 0, 1, [__main__.AASISTWrapper/AASIST.Model_model/torch.nn.modules.container.Sequential_encoder/torch.nn.modules.container.Sequential_1/AASIST.Residual_block_0/torch.nn.modules.activation.SELU_selu;1]:38
+
+Number of nodes executed: 604
+============================== Summary by node type ==============================
+node type, count, avg_ms, avg %, cdf %, mem KB, times called
+CONV_2D, 12, 3578.43, 36.4694%, 36.4694%, 0, 12
+DEPTHWISE_CONV_2D, 3, 2564.49, 26.1359%, 62.6053%, 0, 3
+EXP, 23, 975.805, 9.94487%, 72.5502%, 0, 23
+GREATER_EQUAL, 13, 706.717, 7.20248%, 79.7527%, 0, 13
+TRANSPOSE, 17, 529.659, 5.398%, 85.1507%, 0, 17
+MAX_POOL_2D, 7, 502.527, 5.12148%, 90.2722%, 0, 7
+ABS, 5, 286.857, 2.92349%, 93.1956%, 0, 5
+SELECT, 37, 207.791, 2.11769%, 95.3133%, 0, 37
+MUL, 56, 178.113, 1.81523%, 97.1286%, 0, 56
+ADD, 36, 117.905, 1.20162%, 98.3302%, 0, 36
+SUB, 24, 85.635, 0.872745%, 99.2029%, 0, 24
+PAD, 44, 72.605, 0.739951%, 99.9429%, 0, 44
+FULLY_CONNECTED, 67, 2.301, 0.0234505%, 99.9663%, 0, 67
+TANH, 10, 1.361, 0.0138706%, 99.9802%, 0, 10
+SLICE, 44, 0.337, 0.00343452%, 99.9836%, 0, 44
+RESHAPE, 78, 0.265, 0.00270074%, 99.9863%, 0, 78
+REDUCE_MAX, 14, 0.229, 0.00233384%, 99.9887%, 0, 14
+CONCATENATION, 11, 0.222, 0.0022625%, 99.9909%, 0, 11
+DIV, 10, 0.211, 0.0021504%, 99.9931%, 0, 10
+GATHER_ND, 6, 0.132, 0.00134527%, 99.9944%, 0, 6
+BROADCAST_TO, 6, 0.121, 0.00123317%, 99.9957%, 0, 6
+SELECT_V2, 18, 0.107, 0.00109049%, 99.9968%, 0, 18
+BATCH_MATMUL, 8, 0.08, 0.000815317%, 99.9976%, 0, 8
+LESS, 6, 0.062, 0.00063187%, 99.9982%, 0, 6
+SUM, 12, 0.055, 0.00056053%, 99.9988%, 0, 12
+TOPK_V2, 6, 0.041, 0.00041785%, 99.9992%, 0, 6
+MAXIMUM, 9, 0.038, 0.000387275%, 99.9996%, 0, 9
+CAST, 16, 0.028, 0.000285361%, 99.9999%, 0, 16
+LOGISTIC, 6, 0.014, 0.00014268%, 100%, 0, 6
+
+Timings (microseconds): count=20 first=10905982 curr=9741726 min=9739064 max=10905982 avg=9.81242e+06 std=256220
+Memory (bytes): count=0
+604 nodes observed
+
+

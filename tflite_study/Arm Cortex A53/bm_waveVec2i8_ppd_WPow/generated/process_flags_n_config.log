@@ -1,0 +1,40 @@
+-----------------------------------------------------------
+Process Flags and Apps Configurations
+-----------------------------------------------------------
+  Loaded SC: ../../config.json
+  Loaded AEC: configs/default_exp.json
+  Init: 0
+  Bin Gen: 0
+  Copy BitStreams: 0
+  Load BitStreams: 1
+  Collect Power: 1
+-----------------------------------------------------------
+Transferring Configurations and Experiments to Target Board
+-----------------------------------------------------------
+[CMD] rsync -q -r -avz -e 'ssh -p 2222' ./generated/KRIA/configs.sh ubuntu@rpphost.ddns.net:/home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/
+[CMD] rsync -q -r -avz -e 'ssh -p 2222' ./generated/KRIA/run_collect.sh ubuntu@rpphost.ddns.net:/home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/
+[CMD] ssh -o LogLevel=QUIET -t -p 2222 ubuntu@rpphost.ddns.net 'cd /home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/ && chmod +x ./*.sh'
+-----------------------------------------------------------
+Running Experiments
+-----------------------------------------------------------
+[CMD] ssh -o LogLevel=QUIET -t -p 2222 ubuntu@rpphost.ddns.net 'cd /home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/ && ./run_collect.sh 1'
+[STDOUT] ========================================================================
+benchmark_model_CPU_KRIA_cpu_1_wav2vec2_int8.tflite_1_20_true_layer.csv 1/2
+========================================================================
+Loading bitstream CPU_KRIA_1_0.bit
+Clearing cache
+Clearing cache
+Running benchmark model
+✅ Saved power log: result/benchmark_model_CPU_KRIA_cpu_1_wav2vec2_int8.tflite_1_20_true_layer.csv_power.txt
+========================================================================
+benchmark_model_CPU_KRIA_cpu_1_wav2vec2_int8.tflite_4_20_true_layer.csv 2/2
+========================================================================
+Running benchmark model
+✅ Saved power log: result/benchmark_model_CPU_KRIA_cpu_1_wav2vec2_int8.tflite_4_20_true_layer.csv_power.txt
+📉 Collecting idle power for ~60s...
+✅ Saved idle power log: tmp/cpu_idle_power.txt
+
+-----------------------------------------------------------
+Transferring Results to Host
+-----------------------------------------------------------
+[CMD] rsync -q -av -e 'ssh -p '2222 ubuntu@rpphost.ddns.net:/home/ubuntu/Workspace/secda_tflite/secda_apps_evaluation_suite/tmp ./generated/exp_output

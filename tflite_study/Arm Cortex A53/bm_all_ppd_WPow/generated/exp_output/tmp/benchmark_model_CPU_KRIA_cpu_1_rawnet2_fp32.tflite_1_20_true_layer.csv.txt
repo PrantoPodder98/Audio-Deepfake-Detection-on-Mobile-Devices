@@ -1,0 +1,5 @@
+STARTING!Loaded model /home/ubuntu/Workspace/data/otherModels/final_ppd/rawnet2_fp32.tfliteThe input model file size (MB): 102.208Initialized session in 480.416ms.Running benchmark for at least 20 iterations and at least 1 seconds but terminate if exceeding 150 seconds.count=20 first=15263401 curr=9081518 min=9078746 max=15263401 avg=9.39215e+06 std=1346980
+===========================
+average time: 9392.15 ms  std: 1346980
+===========================
+Inference timings in us: Init: 480416, First inference: 15263401, Warmup (avg): 9.39215e+06, Inference (avg): 9.39215e+06Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.Memory footprint delta from the start of the tool (MB): init=6.54688 overall=197.367

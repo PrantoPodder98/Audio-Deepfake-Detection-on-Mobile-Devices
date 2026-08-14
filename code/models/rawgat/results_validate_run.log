@@ -1,0 +1,22 @@
+Using 500 total items (250 per class)
+
+RawGAT-ST PyTorch
+  items: 500 (bonafide 250, spoof 250)
+  EER: 0.800%  thr: 1.6568
+  ACC@thr: 99.400%
+  TP 249, TN 248, FP 2, FN 1
+
+RawGAT-ST TFLite FP32
+  items: 500 (bonafide 250, spoof 250)
+  EER: 2.800%  thr: -2.5244
+  ACC@thr: 97.400%
+  TP 244, TN 243, FP 7, FN 6
+  Mean inference time per sample: 2532.2 ms
+
+RawGAT-ST TFLite INT8
+  items: 500 (bonafide 250, spoof 250)
+  EER: 4.400%  thr: -1.4682
+  ACC@thr: 96.000%
+  TP 241, TN 239, FP 11, FN 9
+  Mean inference time per sample: 1868.9 ms
+Saved summary to /home/student-e110/Desktop/student/MSc-Thesis/code/models/rawgat/results/validation_2019_la.csv

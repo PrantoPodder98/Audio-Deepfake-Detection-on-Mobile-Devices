@@ -1,0 +1,5 @@
+✅ INA260 found at /sys/class/hwmon/hwmon2
+ℹ️  Sampling every 0.05s
+📄 Logging to benchmark_model_CPU_KRIA_cpu_1_assist_int8.tflite_4_20_true_layer.csv_power.txt
+⏩ Auto-start logging
+✅ Logging stopped. Results saved in benchmark_model_CPU_KRIA_cpu_1_assist_int8.tflite_4_20_true_layer.csv_power.txt

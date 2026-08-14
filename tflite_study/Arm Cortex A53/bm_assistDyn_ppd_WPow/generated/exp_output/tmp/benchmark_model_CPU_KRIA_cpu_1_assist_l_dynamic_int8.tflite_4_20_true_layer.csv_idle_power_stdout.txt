@@ -1,0 +1,5 @@
+✅ INA260 found at /sys/class/hwmon/hwmon2
+ℹ️  Sampling every 0.05s
+📄 Logging to cpu_idle_power.txt
+⏩ Auto-start logging
+✅ Logging stopped. Results saved in cpu_idle_power.txt

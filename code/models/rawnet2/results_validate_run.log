@@ -1,0 +1,22 @@
+Using 500 total items (250 per class)
+
+RawNet2 PyTorch
+  items: 500 (bonafide 250, spoof 250)
+  EER: 6.000%  thr: 3.9752
+  ACC@thr: 94.200%
+  TP 236, TN 235, FP 15, FN 14
+
+RawNet2 TFLite FP32
+  items: 500 (bonafide 250, spoof 250)
+  EER: 6.000%  thr: 3.9752
+  ACC@thr: 94.200%
+  TP 236, TN 235, FP 15, FN 14
+  Mean inference time per sample: 8469.8 ms
+
+RawNet2 TFLite INT8
+  items: 500 (bonafide 250, spoof 250)
+  EER: 5.600%  thr: 3.8213
+  ACC@thr: 93.800%
+  TP 236, TN 233, FP 17, FN 14
+  Mean inference time per sample: 1196.3 ms
+Saved summary to /home/student-e110/Desktop/student/MSc-Thesis/code/models/rawnet2/results/validation_2019_la.csv

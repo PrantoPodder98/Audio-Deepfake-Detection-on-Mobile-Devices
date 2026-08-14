@@ -1,0 +1,22 @@
+{
+    "hardware": [
+        "CPUv1_0_KRIA"
+    ],
+    "apps": {
+        "benchmark_model": {
+            "graph": [
+                "$(d)/otherModels/final_ppd/assist_dynamic_fp32",
+                "$(d)/otherModels/final_ppd/assist_dynamic_int8",
+                "$(d)/otherModels/final_ppd/assist_l_dynamic_fp32",
+                "$(d)/otherModels/final_ppd/assist_l_dynamic_int8"
+            ],
+            "num_threads": [
+                "1",
+                "4"
+            ],
+            "num_runs": "20",
+            "enable_op_profiling": "true",
+            "profiling_output_csv_file": "\"layer.csv\""
+        }
+    }
+}

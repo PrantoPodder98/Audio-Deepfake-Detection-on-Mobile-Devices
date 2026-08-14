@@ -1,0 +1,380 @@
+W0809 18:45:18.453000 69748 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0809 18:45:18.476000 69748 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Converting Wav2Vec2/XLS-R (fine-tuned, best.pth) model to TFLite FP32 and INT8
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 36851.89it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_q.bias               | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Model params: 315885962
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 31603.69it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_q.bias               | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  patch sanity check: max |ref - patched| = 2.384e-07
+
+  [Step A] FP32 export via litert_torch ...
+(00:00) [START] LiteRT-Torch Convert
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:03) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:10) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:06)
+(00:10) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:10)
+(00:10) [START] LiteRT-Torch Convert > Run FX Passes
+(00:10) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:18) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:07)
+(00:18) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:08)
+(00:18) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:18) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:27) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:09)
+(00:27) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:38) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:10)
+(00:38) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+WARNING:jax._src.xla_bridge:An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+(00:51) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:12)
+(00:51) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:32)
+(00:51) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(00:51) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(00:51) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+(01:16) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:25)
+(01:17) [ DONE] LiteRT-Torch Convert (+01:17)
+(00:00) [START] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/wav2vec2_fp32.
+tflite
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1786297606.201844   69748 flatbuffer_export.cc:4346] Estimated count of arithmetic ops: 147.443 G  ops, equivalently 73.722 G  MACs
+(00:02) [ DONE] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/wav2vec2_fp32.
+tflite (+00:02)
+  FP32 TFLite saved: /home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/wav2vec2_fp32.tflite  (1205.9 MB)
+
+  [Step B] PT2E prepare + calibrate + convert (INT8, symmetric, per-channel, static) ...
+  Running 5 calibration samples through the prepared model ...
+(00:00) [START] LiteRT-Torch Convert
+WARNING:root:Your model is converted in training mode. Please set the module in evaluation mode with `module.eval()` for better on-device performance and compatibility.
+(00:00) [START] LiteRT-Torch Convert > Torch Export: serving_default
+(00:04) [START] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions
+(00:15) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default > 
+ExportedProgram Run Decompositions (+00:10)
+(00:15) [ DONE] LiteRT-Torch Convert > Torch Export: serving_default (+00:15)
+(00:15) [START] LiteRT-Torch Convert > Run FX Passes
+(00:16) [START] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions
+(00:29) [ DONE] LiteRT-Torch Convert > Run FX Passes > ExportedProgram Run 
+Decompositions (+00:13)
+(00:30) [ DONE] LiteRT-Torch Convert > Run FX Passes (+00:14)
+(00:30) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default
+(00:30) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(00:44) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:14)
+(00:44) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions
+(01:02) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > 
+ExportedProgram Run Decompositions (+00:17)
+(01:02) [START] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module
+(01:16) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default > Create 
+MLIR Module (+00:14)
+(01:16) [ DONE] LiteRT-Torch Convert > Lower to MLIR: serving_default (+00:46)
+(01:16) [START] LiteRT-Torch Convert > Merge MLIR Modules
+(01:16) [ DONE] LiteRT-Torch Convert > Merge MLIR Modules (+00:00)
+(01:16) [START] LiteRT-Torch Convert > Run LiteRT Converter Passes
+I0000 00:00:1786297746.849781   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849810   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849815   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849818   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849822   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849830   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849834   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849837   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849839   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849842   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849845   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849848   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849851   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849854   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849857   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849860   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849863   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849865   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849868   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849871   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849874   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849879   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849883   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849886   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849888   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849891   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849894   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849897   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849900   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849903   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849905   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849908   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849911   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849914   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849917   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849920   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849923   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849928   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849930   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849933   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849936   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849939   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849942   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849945   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849948   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849951   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849953   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849956   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849959   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849962   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849965   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849968   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849971   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849975   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849978   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849981   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849984   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:207:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849989   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849992   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849995   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.849997   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850000   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850003   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850006   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850009   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850012   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850014   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850017   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850021   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850025   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850028   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850031   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850034   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850037   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850040   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850043   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850046   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850048   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850051   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850054   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850057   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850060   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850063   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850066   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850069   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850076   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:207:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850080   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:207:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850085   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850088   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850090   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850093   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850096   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850099   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850102   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850105   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850108   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850110   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850113   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850116   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850119   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850122   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850127   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850130   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850133   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850136   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850139   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850142   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850144   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850147   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850151   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850154   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850156   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850159   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850162   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850165   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:337:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850168   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/code/models/wav2vec2/model_hf.py:207:0: warning: Missing quantization parameter on the output might introduce quantization error!
+
+I0000 00:00:1786297746.850256   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_399"))) as consumer - intentional?
+
+I0000 00:00:1786297746.850275   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_419"))) as consumer - intentional?
+
+I0000 00:00:1786297746.850290   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_447"))) as consumer - intentional?
+
+I0000 00:00:1786297746.850298   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_454"))) as consumer - intentional?
+
+I0000 00:00:1786297746.850321   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_500"))) as consumer - intentional?
+
+I0000 00:00:1786297746.850337   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/activation.py:361:0: warning:  quantizer's output has another quantizer (loc("torch.export._trace._non_strict_export.<locals>._tuplify_outputs.<locals>._aot_export_non_strict.<locals>.Wrapper;"("quantize_per_tensor_507"))) as consumer - intentional?
+
+I0000 00:00:1786297764.091067   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786297764.091219   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786297764.091262   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+I0000 00:00:1786297764.091376   69748 status_scoped_diagnostic_handler.cc:61] /home/student-e110/Desktop/student/MSc-Thesis/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134:0: warning: Remove trivial `rescale` op. Please fix the source graph.
+
+(01:41) [ DONE] LiteRT-Torch Convert > Run LiteRT Converter Passes (+00:25)
+(01:41) [ DONE] LiteRT-Torch Convert (+01:41)
+(00:00) [START] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/wav2vec2_int8.
+tflite
+I0000 00:00:1786297768.460599   69748 flatbuffer_export.cc:4346] Estimated count of arithmetic ops: 147.474 G  ops, equivalently 73.737 G  MACs
+(00:00) [ DONE] Write Model to 
+/home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/wav2vec2_int8.
+tflite (+00:00)
+  INT8 TFLite saved: /home/student-e110/Desktop/student/MSc-Thesis/tflite_study/models/wav2vec2_int8.tflite  (308.7 MB)
+
+Model size summary:
+  PyTorch Wav2Vec2 weights : 1205.2 MB
+  TFLite FP32              : 1205.9 MB
+  TFLite INT8              : 308.7 MB
+  INT8 size reduction      : 3.91x

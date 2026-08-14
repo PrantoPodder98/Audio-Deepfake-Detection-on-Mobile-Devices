@@ -1,0 +1,81 @@
+================================================================================
+ AASIST (full) PyTorch Benchmark Report
+================================================================================
+Date            : 2026-07-30
+Model           : AASIST (pre-trained, not retrained)
+Weights         : code/aasist/models/weights/AASIST.pth
+Config          : code/aasist/config/AASIST.conf
+Model params    : 297,866
+Framework       : PyTorch 2.12.1+cu130
+Compute         : CPU only (no GPU), ~3.5 utterances/sec
+Input length    : 64,600 samples (~4 s @ 16 kHz), fixed
+Score used      : model(x)[1][:, 1]  (bonafide logit)
+EER metric      : evaluation.compute_eer(bonafide_scores, spoof_scores)
+Benchmark script: code/models/assist/benchmark_assist.py
+
+--------------------------------------------------------------------------------
+ SAMPLING
+--------------------------------------------------------------------------------
+Full evaluation set : all 71,237 utterances (no subsampling)
+
+--------------------------------------------------------------------------------
+ DATASET
+--------------------------------------------------------------------------------
+2019 (in-domain / verification):
+  Set           : ASVspoof2019 LA evaluation
+  Protocol      : ASVspoof2019.LA.cm.eval.trl.txt
+  Full size     : 71,237 utterances (7,355 bonafide / 63,882 spoof)
+  Audio         : all flac present locally
+  Note          : model was trained on the ASVspoof2019 LA database
+
+================================================================================
+ RESULTS
+================================================================================
+
++--------------------------------------+----------+--------------------+------------+
+| Benchmark                            |  EER (%) | Accuracy@EER-thr   | Threshold  |
++--------------------------------------+----------+--------------------+------------+
+| ASVspoof2019 LA eval (in-domain)     |   0.830  |      99.169 %      |   1.4938   |
++--------------------------------------+----------+--------------------+------------+
+
+--------------------------------------------------------------------------------
+ 2019 LA eval (in-domain) -- 71,237 utterances (full set)
+--------------------------------------------------------------------------------
+  EER               : 0.830 %    (threshold 1.4938)
+  Accuracy @EER-thr : 99.169 %
+  Confusion @EER-thr:
+     bonafide correct (TP): 7294     bonafide -> spoof (FN):   61
+     spoof    correct (TN): 63351    spoof    -> bonafide (FP): 531
+
+================================================================================
+ INTERPRETATION
+================================================================================
+- Full-set EER of 0.83% on ASVspoof2019 LA eval is consistent with the
+  published AASIST result (~0.83% EER, Jung et al. 2022, ICASSP) and is
+  slightly better than the lightweight AASIST-L variant's full-set-scale
+  benchmark on the same protocol (AASIST-L: 1.13% EER on a balanced
+  6,000-utterance subset -- see code/models/assist-l/benchmark_results/).
+  This is expected: AASIST has ~3.5x more parameters (297,866 vs 85,306)
+  and no capacity reduction, so it retains more discriminative power on
+  the database it was trained on.
+
+- No cross-database (ASVspoof5/2024) run has been performed yet for the
+  full AASIST model. AASIST-L's cross-DB run showed a severe
+  generalisation gap (1.13% -> 38.57% EER); the same experiment should be
+  repeated for AASIST before drawing conclusions about which model
+  generalises better.
+
+================================================================================
+ CAVEATS
+================================================================================
+- This run used the full 71,237-utterance eval set (unlike the AASIST-L
+  report, which used a balanced 6,000-utterance subsample) -- so the two
+  EER figures are not on an identical sample. Full-set AASIST-L was not
+  computed due to CPU-only runtime constraints (~14h estimated).
+- CPU-only inference; no GPU was available on this machine.
+
+================================================================================
+ OUTPUT FILES
+================================================================================
+  Score file 2019 : code/models/assist/benchmark_results/scores_2019.txt
+================================================================================

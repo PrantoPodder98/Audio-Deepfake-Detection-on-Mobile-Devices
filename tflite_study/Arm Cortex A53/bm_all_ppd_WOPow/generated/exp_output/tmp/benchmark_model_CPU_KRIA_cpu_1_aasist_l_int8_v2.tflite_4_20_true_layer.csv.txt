@@ -1,0 +1,5 @@
+STARTING!Loaded model /home/ubuntu/Workspace/data/otherModels/final_ppd/aasist_l_int8_v2.tfliteThe input model file size (MB): 0.455096Initialized session in 21.188ms.Running benchmark for at least 20 iterations and at least 1 seconds but terminate if exceeding 150 seconds.count=20 first=6159182 curr=5922213 min=5922213 max=6159182 avg=5.94467e+06 std=50108
+===========================
+average time: 5944.67 ms  std: 50108
+===========================
+Inference timings in us: Init: 21188, First inference: 6159182, Warmup (avg): 5.94467e+06, Inference (avg): 5.94467e+06Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.Memory footprint delta from the start of the tool (MB): init=6.41016 overall=257.117
